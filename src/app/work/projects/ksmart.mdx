@@ -1,0 +1,39 @@
+---
+title: "Ksmart"
+summary: "企业级 RAG 智能知识库平台，覆盖文档解析、混合检索、权限控制和流式问答。"
+publishedAt: "2026-05-06"
+image: "/images/projects/ksmart-cover.svg"
+tag: "Independent Project"
+---
+
+## Overview
+
+Ksmart 是基于 Spring Boot 3.4、Spring AI 和 Elasticsearch 8 的企业级 RAG 智能知识库平台，围绕文件上传、文档解析、向量化索引、混合检索、权限控制和流式问答构建完整链路。
+
+## My Role
+
+我负责后端核心流程设计与实现，包括文件上传、异步解析、检索索引、权限体系和流式问答链路。
+
+## Architecture
+
+- **文档处理** MinIO 存储原始文件和解析产物，Tika 负责多格式文档解析，text splitting 切分长文档为检索单元。
+- **索引构建** Embedding 模型将文本向量化后写入 Elasticsearch 8，同时建立 BM25 关键词索引。
+- **混合检索** Redis Bitmap 维护大文件断点续传状态，检索阶段融合 BM25 关键词检索、向量检索和 Rerank 重排序，提高问答召回质量。
+- **权限控制** Spring Security + JWT 实现身份认证，RBAC 控制知识库和文档级别的访问权限。
+- **流式问答** SSE（Server-Sent Events）实现大模型回答的流式输出，提升用户交互体验。
+
+## Highlights
+
+- 使用 MinIO + Kafka 拆分上传与解析，避免长任务阻塞主链路。
+- Tika 解析多格式文档，text splitting 切分为检索友好的语义单元。
+- 构建 BM25 + 向量检索 + Rerank 混合检索链路，提高问答召回质量。
+- Spring Security + JWT + RBAC 实现完整的身份认证和权限控制。
+- SSE 流式输出大模型回答，优化用户交互体验。
+
+## Tech Stack
+
+Java, Spring Boot 3.4, Spring AI, Elasticsearch 8, Kafka, MinIO, Redis, Tika, Spring Security, JWT, SSE
+
+## Outcome
+
+该项目沉淀了我对 RAG 工程化的理解：检索质量不只取决于模型，还取决于文档处理、索引设计、异步链路、权限控制和可观测性。

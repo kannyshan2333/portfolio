@@ -1,0 +1,11 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#111315"/>
+  <rect x="96" y="96" width="1008" height="528" rx="28" fill="#F7F8F3"/>
+  <text x="128" y="166" fill="#B65D3D" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">DATABASE INTERNALS</text>
+  <text x="128" y="270" fill="#111315" font-family="Inter, Arial, sans-serif" font-size="96" font-weight="900">MYDB</text>
+  <text x="128" y="336" fill="#59616B" font-family="Inter, Arial, sans-serif" font-size="30">B+ Tree / WAL / 2PL / MVCC / NIO</text>
+  <rect x="730" y="250" width="300" height="70" rx="10" fill="#111315"/>
+  <rect x="680" y="370" width="400" height="70" rx="10" fill="#315CFF"/>
+  <rect x="740" y="490" width="280" height="70" rx="10" fill="#B7FF5C"/>
+  <path d="M880 320V370M880 440V490" stroke="#111315" stroke-width="8"/>
+</svg>

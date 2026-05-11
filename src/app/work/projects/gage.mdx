@@ -1,0 +1,41 @@
+---
+title: "通用AI评估和计量引擎"
+summary: "面向 AI Agent 的执行、评估与计量引擎，覆盖 SWE-bench Pro、TerminalBench 2.0、ForecastBench 等 Benchmark。"
+publishedAt: "2026-05-06"
+image: "/images/projects/gage-cover.svg"
+tag: "Internship Project"
+---
+
+## Overview
+
+通用AI评估和计量引擎面向 AI Agent 的执行、评估与计量场景，服务于同花顺内部金融模型、问财类 AI 投资助手和 post-training 数据构建。系统覆盖 Trace 采集、模型推理、工具调用、沙箱执行、验证结果和失败归因的完整闭环。
+
+## My Role
+
+我参与后端与 Agent 工程化开发，重点负责 AgentRuntime 状态机、TrialManager 调度、Tool IR 路由、BenchmarkKit 评测接入和 Verifier 评分模块。
+
+## Architecture
+
+- **AgentRuntime** 负责多轮推理、工具调用、结果回注、终止判断和异常中断，支持 framework_loop 和 delegated 双模式执行。
+- **TrialManager** 管理单次评测任务的完整生命周期：初始化、执行、超时、重试和结果收集。
+- **Harbor** 提供沙箱环境抽象，通过 BaseEnvironment / provider 层封装 exec / upload / download / read / write / describe 统一协议。
+- **Tool IR**（ToolSchemaIR / ToolCallIR / ToolResultIR）定义工具描述、调用和结果的中间表示，解耦 Agent 与具体工具实现。
+- **BenchmarkKit** 声明式接入新 Benchmark，统一数据集加载、任务分发和评分流程。
+- **Verifier** 执行补丁生成、测试验证和结构化评分，输出 resolve rate、pass@k 和 Brier 分数。
+- **ArtifactSink** 收集并持久化评测产物（日志、trace、补丁、截图），支持回放和对比分析。
+
+## Highlights
+
+- 设计 AgentRuntime 状态机，支持 framework_loop 和 delegated 双模式调度，适配不同 Agent 架构。
+- 实现 Tool IR 中间表示层（ToolSchemaIR / ToolCallIR / ToolResultIR），解耦 Agent 推理与工具执行。
+- 通过 Harbor BaseEnvironment / provider 抽象，统一 Docker 沙箱和云端环境的 exec / upload / download / read / write / describe 协议。
+- 接入 SWE-bench Pro、TerminalBench 2.0、ForecastBench，覆盖代码生成、终端操作和预测评估场景。
+- 构建 Verifier 评分闭环，输出 resolve rate、pass@k 和 Brier 分数，支持失败归因和结果对比。
+
+## Tech Stack
+
+Python, AgentRuntime, MCP, Docker, YAML, SWE-bench Pro, TerminalBench 2.0, ForecastBench
+
+## Outcome
+
+该项目让我系统理解了 AI Agent 从"能调用工具"到"能稳定评测"的工程差距，也强化了我对状态机、隔离执行、中间表示和评测闭环的设计经验。

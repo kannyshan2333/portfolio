@@ -1,0 +1,9 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F7F8F3"/>
+  <rect x="72" y="72" width="1056" height="486" rx="32" fill="#FFFFFF" stroke="#DADFD5"/>
+  <text x="116" y="156" fill="#B65D3D" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800">PORTFOLIO / BACKEND &amp; AI ENGINEERING</text>
+  <text x="116" y="292" fill="#101316" font-family="Inter, Arial, sans-serif" font-size="104" font-weight="900">单文杰</text>
+  <text x="116" y="370" fill="#101316" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="800">Java 后端 / AI Agent 工程化</text>
+  <text x="116" y="452" fill="#626B76" font-family="Inter, Arial, sans-serif" font-size="30">Reliable AI Agent systems, RAG platforms, and backend services.</text>
+  <circle cx="1010" cy="158" r="58" fill="#B7FF5C"/>
+</svg>

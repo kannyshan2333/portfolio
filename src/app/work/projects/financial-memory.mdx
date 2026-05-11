@@ -1,0 +1,38 @@
+---
+title: "金融助手长期记忆服务"
+summary: "基于 mem0 的金融助手结构化长期记忆服务，支持用户画像、交互偏好、金融实体和投资事件的记忆写入、召回、审计与回放。"
+publishedAt: "2026-05-06"
+image: "/images/projects/financial-memory-cover.svg"
+tag: "Internship Project"
+---
+
+## Overview
+
+金融助手长期记忆服务是面向投资顾问 AI Agent 的结构化长期记忆系统，基于 mem0 深度定制（MIRIX），服务于同花顺内部金融助手场景。系统管理用户画像、交互偏好、金融实体状态和历史投资事件四类结构化记忆，支持记忆写入、召回、过滤、审计和回放。
+
+## My Role
+
+我独立负责记忆服务的设计与实现，包括类型系统、会话管理、持久化方案、治理 API 和测试体系。
+
+## Architecture
+
+- **Typed Memory** 定义四类结构化记忆：UserCore（用户核心画像）、InteractionPreference（交互偏好）、FinancialEntityFact（金融实体事实）、InvestmentEvent（投资事件）。
+- **会话管理** 通过 prepareTurn / commitTurn 管理单轮交互的记忆读写，SessionState 跟踪上下文，MemoryPack 封装记忆批次，decisionToken 和 turnHash 保证幂等。
+- **持久化** 使用 SQLite sidecar 作为本地存储，memory_record_index 和 state_index 加速检索，audit_log 和 event_idempotency 保证可追溯。
+- **治理 API** 支持 STATE overwrite（覆盖更新）、EVENT append（追加事件）、soft delete（软删除）、export（导出）和 replay（回放），并提供一致性校验接口。
+
+## Highlights
+
+- 设计四类 typed memory 模型，将金融场景中的用户、偏好、实体和事件拆分为独立记忆类型，支持按类型召回和过滤。
+- 实现 prepareTurn / commitTurn 会话管理，通过 decisionToken 和 turnHash 保证单轮记忆操作的原子性和幂等性。
+- SQLite sidecar 持久化配合 memory_record_index、state_index、audit_log，支持快速检索、状态追踪和审计回溯。
+- 实现完整的治理 API：STATE overwrite、EVENT append、soft delete、export、replay 和一致性校验。
+- 使用 OpenSpec 规范接口定义，TDD 驱动开发，交付 120 passing tests。
+
+## Tech Stack
+
+Python, mem0, MIRIX, SQLite, OpenSpec, TDD
+
+## Outcome
+
+该项目让我深入理解了 AI Agent 长期记忆的工程化挑战：记忆类型的结构化设计、会话级幂等保证、持久化的性能与可靠性平衡，以及治理 API 的可审计性。

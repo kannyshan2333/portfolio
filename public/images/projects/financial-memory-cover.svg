@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <!-- Memory type blocks -->
+  <rect x="80" y="120" width="220" height="80" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="190" y="155" text-anchor="middle" fill="#06b6d4" font-family="monospace" font-size="14">UserCore</text>
+  <text x="190" y="175" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">用户核心画像</text>
+
+  <rect x="330" y="120" width="220" height="80" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="440" y="155" text-anchor="middle" fill="#06b6d4" font-family="monospace" font-size="14">InteractionPreference</text>
+  <text x="440" y="175" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">交互偏好</text>
+
+  <rect x="580" y="120" width="220" height="80" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="690" y="155" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="14">FinancialEntityFact</text>
+  <text x="690" y="175" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">金融实体事实</text>
+
+  <rect x="830" y="120" width="220" height="80" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="940" y="155" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="14">InvestmentEvent</text>
+  <text x="940" y="175" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">投资事件</text>
+
+  <!-- Arrows from types to session manager -->
+  <line x1="190" y1="200" x2="190" y2="280" stroke="#475569" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="440" y1="200" x2="440" y2="280" stroke="#475569" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="690" y1="200" x2="690" y2="280" stroke="#475569" stroke-width="1" stroke-dasharray="4"/>
+  <line x1="940" y1="200" x2="940" y2="280" stroke="#475569" stroke-width="1" stroke-dasharray="4"/>
+
+  <!-- Session manager -->
+  <rect x="160" y="280" width="880" height="60" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="600" y="305" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="16">prepareTurn → SessionState → commitTurn</text>
+  <text x="600" y="325" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="12">MemoryPack · decisionToken · turnHash</text>
+
+  <!-- Arrow to persistence -->
+  <line x1="600" y1="340" x2="600" y2="390" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="594,385 606,385 600,395" fill="#475569"/>
+
+  <!-- SQLite sidecar -->
+  <rect x="200" y="400" width="800" height="60" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="600" y="425" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="14">SQLite Sidecar</text>
+  <text x="600" y="445" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">memory_record_index · state_index · audit_log · event_idempotency</text>
+
+  <!-- Governance APIs -->
+  <rect x="120" y="510" width="140" height="40" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="190" y="535" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">STATE overwrite</text>
+
+  <rect x="280" y="510" width="140" height="40" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="350" y="535" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">EVENT append</text>
+
+  <rect x="440" y="510" width="120" height="40" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="500" y="535" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">soft delete</text>
+
+  <rect x="580" y="510" width="100" height="40" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="630" y="535" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">export</text>
+
+  <rect x="700" y="510" width="100" height="40" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="750" y="535" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">replay</text>
+
+  <rect x="820" y="510" width="160" height="40" rx="6" fill="#1e293b" stroke="#22c55e" stroke-width="1"/>
+  <text x="900" y="535" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="11">consistency check</text>
+
+  <!-- Title -->
+  <text x="80" y="610" fill="#475569" font-family="monospace" font-size="11">基于 mem0 (MIRIX) · OpenSpec · TDD · 120 passing tests</text>
+</svg>

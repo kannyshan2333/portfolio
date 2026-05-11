@@ -1,0 +1,40 @@
+---
+title: "MYDB"
+summary: "从零实现的轻量级关系型数据库，覆盖存储引擎、B+ 树索引、WAL、事务隔离和自定义协议。"
+publishedAt: "2026-05-06"
+image: "/images/projects/mydb-cover.svg"
+tag: "Independent Project"
+---
+
+## Overview
+
+MYDB 是一个从零实现的轻量级关系型数据库项目，覆盖磁盘存储、B+ 树索引、WAL 日志、2PL + MVCC 事务隔离、SQL 解析、自定义 Socket 协议等数据库内核核心模块。
+
+## My Role
+
+我独立完成主要模块设计与实现，通过该项目理解数据库系统从 SQL 请求到磁盘持久化之间的关键链路。
+
+## Architecture
+
+- **存储引擎** 基于 Java NIO 的 FileChannel 和 ByteBuffer 实现页式磁盘读写，DataManager 统一管理数据页的加载、修改和刷盘。
+- **索引层** 实现 B+ 树聚簇索引，支持范围查询和主键定位。
+- **事务层** WAL（Write-Ahead Log）保证故障恢复，2PL（两阶段锁）控制并发写冲突，MVCC（多版本并发控制）实现可重复读隔离级别。
+- **SQL 解析** 自定义 SQL 解析器，支持 CREATE、INSERT、SELECT、UPDATE、DELETE 等基本 DML/DDL 操作。
+- **网络层** 自定义 Socket 协议实现客户端-服务端通信，支持多客户端并发连接。
+
+## Highlights
+
+- 从 Java NIO FileChannel / ByteBuffer 出发实现页式存储，理解数据库持久化边界。
+- 实现 B+ 树聚簇索引，支持高效范围查询。
+- WAL 保证故障恢复，2PL + MVCC 实现可重复读事务隔离。
+- 自定义 SQL 解析器处理 DML/DDL 请求。
+- 自定义 Socket 协议支持多客户端并发连接。
+- 6 万条数据压测：全表扫描约 120ms，索引查询约 1ms。
+
+## Tech Stack
+
+Java, NIO, FileChannel, ByteBuffer, B+ Tree, WAL, 2PL, MVCC, SQL Parser, Socket
+
+## Outcome
+
+该项目强化了我对数据库底层机制的理解，也帮助我在后端业务开发中更谨慎地处理索引、事务和并发问题。6 万条压测结果（120ms → 1ms）直观体现了 B+ 树索引的价值。

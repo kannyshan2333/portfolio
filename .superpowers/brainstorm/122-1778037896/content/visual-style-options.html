@@ -1,0 +1,67 @@
+<h2>个人网站重构：视觉风格强度选择</h2>
+<p class="subtitle">参考视频的“白板手绘风”，但目标是放进简历，所以这里先确认可爱感和专业感的平衡。</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fffaf0; padding:18px;">
+      <div style="height:16px;width:130px;background:#111;border:2px solid #111;border-radius:999px;margin-bottom:16px;"></div>
+      <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:center;">
+        <div>
+          <div style="font-size:28px;font-weight:900;color:#111;line-height:1.1;">单文杰<br>Java & AI</div>
+          <div style="height:8px;width:160px;background:#ffd166;border:2px solid #111;border-radius:999px;margin:14px 0;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="background:#8ecae6;border:2px solid #111;border-radius:999px;padding:4px 10px;font-weight:700;">后端</span>
+            <span style="background:#ffafcc;border:2px solid #111;border-radius:999px;padding:4px 10px;font-weight:700;">Agent</span>
+          </div>
+        </div>
+        <div style="height:120px;border:3px solid #111;border-radius:22px;background:#bde0fe;display:flex;align-items:center;justify-content:center;font-size:42px;">✦</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 强白板手绘</h3>
+      <p>黑色粗描边、便利贴、贴纸、手绘箭头和高明度配色。最接近视频，但简历场景下个性更强。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fffdf7; padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <div style="font-weight:900;color:#1f2937;">SWJ.dev</div>
+        <div style="display:flex;gap:6px;">
+          <span style="height:10px;width:34px;background:#e9d5ff;border-radius:999px;"></span>
+          <span style="height:10px;width:34px;background:#bae6fd;border-radius:999px;"></span>
+        </div>
+      </div>
+      <div style="border:2px solid #222;border-radius:16px;background:white;padding:16px;box-shadow:5px 5px 0 #222;">
+        <div style="font-size:25px;font-weight:900;color:#111;">把复杂系统<br>做成可落地产品</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;">
+          <div style="height:42px;background:#d9f99d;border-radius:10px;border:1.5px solid #222;"></div>
+          <div style="height:42px;background:#bfdbfe;border-radius:10px;border:1.5px solid #222;"></div>
+          <div style="height:42px;background:#fecdd3;border-radius:10px;border:1.5px solid #222;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. 手绘专业混合</h3>
+      <p>保留白底、描边、可爱小元素，但布局更克制，项目和经历仍然像专业工程师作品集。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f8fafc; padding:18px;">
+      <div style="height:46px;border-radius:12px;background:white;border:1px solid #e5e7eb;margin-bottom:14px;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div style="height:128px;border-radius:14px;background:white;border:1px solid #e5e7eb;padding:14px;">
+          <div style="height:18px;background:#111827;border-radius:6px;margin-bottom:12px;"></div>
+          <div style="height:10px;background:#cbd5e1;border-radius:999px;margin-bottom:8px;"></div>
+          <div style="height:10px;width:70%;background:#cbd5e1;border-radius:999px;"></div>
+        </div>
+        <div style="height:128px;border-radius:14px;background:#ecfeff;border:1px solid #bae6fd;"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 清爽简历站</h3>
+      <p>只借鉴视频的浅色和亲和感，弱化手绘。更稳，但会少一点“让人记住”的差异化。</p>
+    </div>
+  </div>
+</div>
