@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import ts from "typescript";
 
 const root = process.cwd();
 
@@ -22,6 +23,51 @@ function collectText(dir) {
   return text;
 }
 
+function findConstObject(sourceFile, constName) {
+  for (const statement of sourceFile.statements) {
+    if (!ts.isVariableStatement(statement)) continue;
+    for (const declaration of statement.declarationList.declarations) {
+      if (
+        ts.isIdentifier(declaration.name) &&
+        declaration.name.text === constName &&
+        declaration.initializer &&
+        ts.isObjectLiteralExpression(declaration.initializer)
+      ) {
+        return declaration.initializer;
+      }
+    }
+  }
+  return undefined;
+}
+
+function getPropertyInitializer(object, propertyName) {
+  if (!object || !ts.isObjectLiteralExpression(object)) return undefined;
+  const property = object.properties.find(
+    (candidate) =>
+      ts.isPropertyAssignment(candidate) &&
+      ((ts.isIdentifier(candidate.name) && candidate.name.text === propertyName) ||
+        (ts.isStringLiteralLike(candidate.name) && candidate.name.text === propertyName)),
+  );
+  return property?.initializer;
+}
+
+function getObjectProperty(object, propertyName) {
+  const initializer = getPropertyInitializer(object, propertyName);
+  return initializer && ts.isObjectLiteralExpression(initializer) ? initializer : undefined;
+}
+
+function getObjectArrayProperty(object, propertyName) {
+  const initializer = getPropertyInitializer(object, propertyName);
+  if (!initializer || !ts.isArrayLiteralExpression(initializer)) return [];
+  return initializer.elements.filter(ts.isObjectLiteralExpression);
+}
+
+function getPropertyText(sourceFile, object, propertyName) {
+  const initializer = getPropertyInitializer(object, propertyName);
+  if (!initializer) return "";
+  return ts.isStringLiteralLike(initializer) ? initializer.text : initializer.getText(sourceFile);
+}
+
 const srcText = collectText(join(root, "src"));
 const publicText = collectText(join(root, "public"));
 const allText = `${srcText}\n${publicText}`;
@@ -29,18 +75,57 @@ const contentText = readIfExists(join(root, "src", "resources", "content.tsx"));
 const projectsComponentText = readIfExists(
   join(root, "src", "components", "work", "Projects.tsx"),
 );
+const evaluationEngineText = readIfExists(
+  join(root, "src", "app", "work", "projects", "gage.mdx"),
+);
 const stockbuddyText = readIfExists(
   join(root, "src", "app", "work", "projects", "stockbuddy.mdx"),
 );
 const financialMemoryText = readIfExists(
   join(root, "src", "app", "work", "projects", "financial-memory.mdx"),
 );
+const ksmartText = readIfExists(
+  join(root, "src", "app", "work", "projects", "ksmart.mdx"),
+);
+const mydbText = readIfExists(
+  join(root, "src", "app", "work", "projects", "mydb.mdx"),
+);
 
-const technicalSkillsBlock =
-  contentText.match(/technical:\s*\{[\s\S]*?skills:\s*\[([\s\S]*?)\r?\n {4}\],\r?\n {2}\},/)?.[1] ?? "";
-const skillCategoryTitles = [
-  ...technicalSkillsBlock.matchAll(/^\s*title:\s*"([^"]+)"/gm),
-].map((match) => match[1]);
+const contentSource = ts.createSourceFile(
+  "content.tsx",
+  contentText,
+  ts.ScriptTarget.Latest,
+  true,
+  ts.ScriptKind.TSX,
+);
+const homeObject = findConstObject(contentSource, "home");
+const homeDescriptionText = getPropertyText(contentSource, homeObject, "description");
+const homeSublineText = getPropertyText(contentSource, homeObject, "subline");
+
+const aboutObject = findConstObject(contentSource, "about");
+const workObject = getObjectProperty(aboutObject, "work");
+const experienceObjects = getObjectArrayProperty(workObject, "experiences");
+const tencentExperienceIndex = experienceObjects.findIndex((experience) =>
+  /腾讯/.test(getPropertyText(contentSource, experience, "company")),
+);
+const tonghuashunExperienceIndex = experienceObjects.findIndex((experience) =>
+  /同花顺/.test(getPropertyText(contentSource, experience, "company")),
+);
+const tencentExperience = experienceObjects[tencentExperienceIndex];
+const tencentCompanyText = getPropertyText(contentSource, tencentExperience, "company");
+const tencentRoleText = getPropertyText(contentSource, tencentExperience, "role");
+const tencentTimeframeText = getPropertyText(contentSource, tencentExperience, "timeframe");
+
+const technicalObject = getObjectProperty(aboutObject, "technical");
+const skillCategoryObjects = getObjectArrayProperty(technicalObject, "skills");
+const skillCategories = skillCategoryObjects.map((body) => ({
+  title: getPropertyText(contentSource, body, "title"),
+  body: body.getText(contentSource),
+}));
+const skillCategoryTitles = skillCategories.map(({ title }) => title);
+const skillCategoryBodies = new Map(skillCategories.map(({ title, body }) => [title, body]));
+const backendSkillsText = skillCategoryBodies.get("传统后端") ?? "";
+const aiAgentSkillsText = skillCategoryBodies.get("AI Agent / AI 应用工程化") ?? "";
 
 const publicFacingFiles = [
   "src/resources/content.tsx",
@@ -102,9 +187,35 @@ const checks = [
 
   ["includes Southeast University", /东南大学/.test(allText)],
   ["includes NUIST", /南京信息工程大学/.test(allText)],
-  ["includes Tencent FIT internship", /腾讯/.test(contentText) && /FIT 部门/.test(contentText)],
-  ["includes AI Native role", /AI Native 工程师/.test(contentText)],
-  ["includes Tencent timeframe", /2026\.06 - 至今/.test(contentText)],
+  [
+    "Tencent experience keeps company, department, role, and timeframe together",
+    /腾讯/.test(tencentCompanyText) &&
+      /FIT/.test(tencentCompanyText) &&
+      /AI Native 工程师/.test(tencentRoleText) &&
+      /2026\.06 - 至今/.test(tencentTimeframeText),
+  ],
+  [
+    "home description presents Tencent as the current internship",
+    /腾讯/.test(homeDescriptionText) && /(?:实习|AI Native)/.test(homeDescriptionText),
+  ],
+  [
+    "home subline presents Tencent as the current internship",
+    /腾讯/.test(homeSublineText) &&
+      /(?:目前|当前|至今)/.test(homeSublineText) &&
+      /(?:实习|AI Native)/.test(homeSublineText),
+  ],
+  [
+    "home does not present Tonghuashun as current",
+    !/(?:目前|当前)[^，。；;]{0,20}同花顺|同花顺[^，。；;]{0,20}(?:目前|当前|至今)/.test(
+      `${homeDescriptionText}\n${homeSublineText}`,
+    ),
+  ],
+  [
+    "Tencent experience appears before Tonghuashun",
+    tencentExperienceIndex !== -1 &&
+      tonghuashunExperienceIndex !== -1 &&
+      tencentExperienceIndex < tonghuashunExperienceIndex,
+  ],
   ["includes StockBuddy", /StockBuddy/.test(allText)],
   ["includes internship company", /浙江核新同花顺网络信息股份有限公司/.test(contentText)],
   ["includes NLP department", /NLP 部门/.test(allText)],
@@ -121,11 +232,11 @@ const checks = [
   ["includes MYDB", /MYDB/.test(allText)],
   ["does not include HiThinking CLI", !/HiThinking CLI|hithinking-cli/.test(allText)],
 
-  ["evaluation engine includes AgentRuntime", /AgentRuntime/.test(allText)],
-  ["evaluation engine includes TrialManager", /TrialManager/.test(allText)],
-  ["evaluation engine includes External Harness", /External Harness/.test(allText)],
-  ["evaluation engine includes TerminalBench 2.0", /TerminalBench 2\.0/.test(allText)],
-  ["evaluation engine includes pass@k", /pass@k/.test(allText)],
+  ["evaluation engine includes AgentRuntime", /AgentRuntime/.test(evaluationEngineText)],
+  ["evaluation engine includes TrialManager", /TrialManager/.test(evaluationEngineText)],
+  ["evaluation engine includes External Harness", /External Harness/.test(evaluationEngineText)],
+  ["evaluation engine includes TerminalBench 2.0", /TerminalBench 2\.0/.test(evaluationEngineText)],
+  ["evaluation engine includes pass@k", /pass@k/.test(evaluationEngineText)],
 
   ["StockBuddy includes Cron state machine", /Job\/Run 状态机/.test(stockbuddyText)],
   ["StockBuddy includes CAS Claim", /CAS Claim/.test(stockbuddyText)],
@@ -156,17 +267,17 @@ const checks = [
       && /删除治理/.test(financialMemoryText),
   ],
 
-  ["Ksmart includes Spring Security", /Spring Security/.test(allText)],
-  ["Ksmart includes JWT", /JWT/.test(allText)],
-  ["Ksmart includes RBAC", /RBAC/.test(allText)],
-  ["Ksmart includes Redis Bitmap", /Redis Bitmap/.test(allText)],
-  ["Ksmart includes SSE", /SSE/.test(allText)],
+  ["Ksmart includes Spring Security", /Spring Security/.test(ksmartText)],
+  ["Ksmart includes JWT", /JWT/.test(ksmartText)],
+  ["Ksmart includes RBAC", /RBAC/.test(ksmartText)],
+  ["Ksmart includes Redis Bitmap", /Redis Bitmap/.test(ksmartText)],
+  ["Ksmart includes SSE", /SSE/.test(ksmartText)],
 
-  ["MYDB includes DataManager", /DataManager/.test(allText)],
-  ["MYDB includes PageCache", /PageCache/.test(allText)],
-  ["MYDB includes WAL", /WAL/.test(allText)],
-  ["MYDB includes 120ms", /120ms/.test(allText)],
-  ["MYDB includes 1ms", /1ms/.test(allText)],
+  ["MYDB includes DataManager", /DataManager/.test(mydbText)],
+  ["MYDB includes PageCache", /PageCache/.test(mydbText)],
+  ["MYDB includes WAL", /WAL/.test(mydbText)],
+  ["MYDB includes 120ms", /120ms/.test(mydbText)],
+  ["MYDB includes 1ms", /1ms/.test(mydbText)],
 
   ["navigation and UI labels are Chinese", /label: "首页"/.test(allText) && /label: "关于"/.test(allText) && /label: "项目"/.test(allText)],
   ["about sections are Chinese", /title: "个人简介"/.test(allText) && /title: "实习经历"/.test(allText) && /title: "教育经历"/.test(allText) && /title: "技术能力"/.test(allText)],
@@ -178,12 +289,12 @@ const checks = [
   [
     "backend skills match the latest resume",
     ["Java", "Go", "Spring Boot", "gRPC", "GORM", "MySQL", "Redis", "Kafka", "Elasticsearch"]
-      .every((skill) => technicalSkillsBlock.includes(skill)),
+      .every((skill) => backendSkillsText.includes(skill)),
   ],
   [
     "AI Agent skills match the latest resume",
     ["LangChain4j", "RAG", "Agent Loop", "Tool Calling", "MCP", "Cursor", "Claude Code", "OpenSpec"]
-      .every((skill) => technicalSkillsBlock.includes(skill)),
+      .every((skill) => aiAgentSkillsText.includes(skill)),
   ],
   ["project detail headings are Chinese", /## 项目背景/.test(allText) && /## 我的职责/.test(allText) && /## 技术栈/.test(allText)],
   ["project detail pages do not use interview talking-point sections", !/## 可聊点|面试里|可以深入聊|适合展开聊/.test(allText)],
@@ -221,6 +332,10 @@ const checks = [
   ["has Ksmart MDX page", existsSync(join(root, "src", "app", "work", "projects", "ksmart.mdx"))],
   ["has MYDB MDX page", existsSync(join(root, "src", "app", "work", "projects", "mydb.mdx"))],
   ["does not have PaiSmart MDX page", !existsSync(join(root, "src", "app", "work", "projects", "paismart.mdx"))],
+  [
+    "does not have HiThinking CLI cover",
+    !existsSync(join(root, "public", "images", "projects", "hithinking-cli-cover.svg")),
+  ],
   [
     "uses latest resume project order",
     /const projectOrder = \[\s*"stockbuddy",\s*"gage",\s*"financial-memory",\s*"ksmart",\s*"mydb"\s*\];/
