@@ -25,6 +25,22 @@ function collectText(dir) {
 const srcText = collectText(join(root, "src"));
 const publicText = collectText(join(root, "public"));
 const allText = `${srcText}\n${publicText}`;
+const contentText = readIfExists(join(root, "src", "resources", "content.tsx"));
+const projectsComponentText = readIfExists(
+  join(root, "src", "components", "work", "Projects.tsx"),
+);
+const stockbuddyText = readIfExists(
+  join(root, "src", "app", "work", "projects", "stockbuddy.mdx"),
+);
+const financialMemoryText = readIfExists(
+  join(root, "src", "app", "work", "projects", "financial-memory.mdx"),
+);
+
+const technicalSkillsBlock =
+  contentText.match(/technical:\s*\{[\s\S]*?skills:\s*\[([\s\S]*?)\r?\n {4}\],\r?\n {2}\},/)?.[1] ?? "";
+const skillCategoryTitles = [
+  ...technicalSkillsBlock.matchAll(/^\s*title:\s*"([^"]+)"/gm),
+].map((match) => match[1]);
 
 const publicFacingFiles = [
   "src/resources/content.tsx",
@@ -34,8 +50,9 @@ const publicFacingFiles = [
   "src/app/work/page.tsx",
   "src/app/work/[slug]/page.tsx",
   "src/utils/formatDate.ts",
+  "src/app/work/projects/stockbuddy.mdx",
   "src/app/work/projects/gage.mdx",
-  "src/app/work/projects/hithinking-cli.mdx",
+  "src/app/work/projects/financial-memory.mdx",
   "src/app/work/projects/ksmart.mdx",
   "src/app/work/projects/mydb.mdx",
 ];
@@ -85,22 +102,24 @@ const checks = [
 
   ["includes Southeast University", /东南大学/.test(allText)],
   ["includes NUIST", /南京信息工程大学/.test(allText)],
-  ["includes internship company", /浙江核新同花顺网络信息股份有限公司/.test(allText)],
+  ["includes Tencent FIT internship", /腾讯/.test(contentText) && /FIT 部门/.test(contentText)],
+  ["includes AI Native role", /AI Native 工程师/.test(contentText)],
+  ["includes Tencent timeframe", /2026\.06 - 至今/.test(contentText)],
+  ["includes StockBuddy", /StockBuddy/.test(allText)],
+  ["includes internship company", /浙江核新同花顺网络信息股份有限公司/.test(contentText)],
   ["includes NLP department", /NLP 部门/.test(allText)],
+  ["includes Tonghuashun timeframe", /2026\.01 - 2026\.05/.test(contentText)],
 
   ["uses correct email", /shanwenjie2333@163\.com/.test(allText)],
   ["uses correct phone", /15962018227/.test(allText)],
-  ["resume PDF exists", existsSync(join(root, "public", "resume", "shan-wenjie-resume.pdf"))],
+  ["public resume path exists", existsSync(join(root, "public", "resume", "shan-wenjie-resume.pdf"))],
   ["site links to resume PDF", /\/resume\/shan-wenjie-resume\.pdf/.test(srcText)],
 
   ["includes evaluation engine", /通用AI评估和计量引擎/.test(allText)],
-  ["includes HiThinking CLI", /HiThinking CLI/.test(allText)],
+  ["includes financial memory service", /金融助手长期记忆服务/.test(allText)],
   ["includes Ksmart", /Ksmart/.test(allText)],
   ["includes MYDB", /MYDB/.test(allText)],
-  [
-    "does not include old financial memory project",
-    !/金融助手长期记忆服务|financial-memory|mem0|prepareTurn|commitTurn|SQLite sidecar|typed memory/.test(allText),
-  ],
+  ["does not include HiThinking CLI", !/HiThinking CLI|hithinking-cli/.test(allText)],
 
   ["evaluation engine includes AgentRuntime", /AgentRuntime/.test(allText)],
   ["evaluation engine includes TrialManager", /TrialManager/.test(allText)],
@@ -108,11 +127,34 @@ const checks = [
   ["evaluation engine includes TerminalBench 2.0", /TerminalBench 2\.0/.test(allText)],
   ["evaluation engine includes pass@k", /pass@k/.test(allText)],
 
-  ["HiThinking CLI includes MemoryManager", /MemoryManager/.test(allText)],
-  ["HiThinking CLI includes LongTermMemory", /LongTermMemory/.test(allText)],
-  ["HiThinking CLI includes ConversationMemory", /ConversationMemory/.test(allText)],
-  ["HiThinking CLI includes save_memory", /save_memory/.test(allText)],
-  ["HiThinking CLI includes project and global scope", /project/.test(allText) && /global/.test(allText)],
+  ["StockBuddy includes Cron state machine", /Job\/Run 状态机/.test(stockbuddyText)],
+  ["StockBuddy includes CAS Claim", /CAS Claim/.test(stockbuddyText)],
+  ["StockBuddy includes OpenClaw Cron Provider", /OpenClaw Cron Provider/.test(stockbuddyText)],
+  ["StockBuddy includes append-only checkpoints", /Append-only Checkpoint/.test(stockbuddyText)],
+  [
+    "StockBuddy includes multi-session WebSocket",
+    /多 Session/.test(stockbuddyText) && /WebSocket/.test(stockbuddyText) && /Redis/.test(stockbuddyText),
+  ],
+  [
+    "StockBuddy includes COS file space",
+    /COS/.test(stockbuddyText) && /MySQL/.test(stockbuddyText) && /用户文件空间/.test(stockbuddyText),
+  ],
+
+  ["financial memory includes prepareTurn", /prepareTurn/.test(financialMemoryText)],
+  ["financial memory includes commitTurn", /commitTurn/.test(financialMemoryText)],
+  ["financial memory includes MemoryPack", /MemoryPack/.test(financialMemoryText)],
+  ["financial memory includes SQLite sidecar", /SQLite sidecar/.test(financialMemoryText)],
+  [
+    "financial memory includes state and event semantics",
+    /STATE 覆盖/.test(financialMemoryText) && /EVENT 追加/.test(financialMemoryText),
+  ],
+  [
+    "financial memory includes governance controls",
+    /用户隔离/.test(financialMemoryText)
+      && /敏感拒写/.test(financialMemoryText)
+      && /审计回放/.test(financialMemoryText)
+      && /删除治理/.test(financialMemoryText),
+  ],
 
   ["Ksmart includes Spring Security", /Spring Security/.test(allText)],
   ["Ksmart includes JWT", /JWT/.test(allText)],
@@ -128,7 +170,21 @@ const checks = [
 
   ["navigation and UI labels are Chinese", /label: "首页"/.test(allText) && /label: "关于"/.test(allText) && /label: "项目"/.test(allText)],
   ["about sections are Chinese", /title: "个人简介"/.test(allText) && /title: "实习经历"/.test(allText) && /title: "教育经历"/.test(allText) && /title: "技术能力"/.test(allText)],
-  ["skills are grouped into backend and AI Agent categories", /title: "传统后端"/.test(allText) && /title: "AI Agent \/ AI 应用工程化"/.test(allText)],
+  [
+    "skills are strictly grouped into backend and AI Agent categories",
+    JSON.stringify(skillCategoryTitles)
+      === JSON.stringify(["传统后端", "AI Agent / AI 应用工程化"]),
+  ],
+  [
+    "backend skills match the latest resume",
+    ["Java", "Go", "Spring Boot", "gRPC", "GORM", "MySQL", "Redis", "Kafka", "Elasticsearch"]
+      .every((skill) => technicalSkillsBlock.includes(skill)),
+  ],
+  [
+    "AI Agent skills match the latest resume",
+    ["LangChain4j", "RAG", "Agent Loop", "Tool Calling", "MCP", "Cursor", "Claude Code", "OpenSpec"]
+      .every((skill) => technicalSkillsBlock.includes(skill)),
+  ],
   ["project detail headings are Chinese", /## 项目背景/.test(allText) && /## 我的职责/.test(allText) && /## 技术栈/.test(allText)],
   ["project detail pages do not use interview talking-point sections", !/## 可聊点|面试里|可以深入聊|适合展开聊/.test(allText)],
   ["project cards use Chinese actions", /查看详情/.test(allText) && /访问项目/.test(allText)],
@@ -151,16 +207,25 @@ const checks = [
 
   ["has evaluation engine MDX page", existsSync(join(root, "src", "app", "work", "projects", "gage.mdx"))],
   [
-    "has HiThinking CLI MDX page",
-    existsSync(join(root, "src", "app", "work", "projects", "hithinking-cli.mdx")),
+    "has StockBuddy MDX page",
+    existsSync(join(root, "src", "app", "work", "projects", "stockbuddy.mdx")),
   ],
   [
-    "does not have Financial Memory MDX page",
-    !existsSync(join(root, "src", "app", "work", "projects", "financial-memory.mdx")),
+    "has Financial Memory MDX page",
+    existsSync(join(root, "src", "app", "work", "projects", "financial-memory.mdx")),
+  ],
+  [
+    "does not have HiThinking MDX page",
+    !existsSync(join(root, "src", "app", "work", "projects", "hithinking-cli.mdx")),
   ],
   ["has Ksmart MDX page", existsSync(join(root, "src", "app", "work", "projects", "ksmart.mdx"))],
   ["has MYDB MDX page", existsSync(join(root, "src", "app", "work", "projects", "mydb.mdx"))],
   ["does not have PaiSmart MDX page", !existsSync(join(root, "src", "app", "work", "projects", "paismart.mdx"))],
+  [
+    "uses latest resume project order",
+    /const projectOrder = \[\s*"stockbuddy",\s*"gage",\s*"financial-memory",\s*"ksmart",\s*"mydb"\s*\];/
+      .test(projectsComponentText),
+  ],
 
   ["does not include ambient audio component", !/AmbientAudio|AUDIO_SRC|focus-loop|background music/i.test(allText)],
   ["no audio element", !/<audio\b/i.test(srcText)],
