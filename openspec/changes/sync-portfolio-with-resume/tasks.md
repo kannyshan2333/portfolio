@@ -10,4 +10,4 @@
 - [x] 8. Set project order to StockBuddy, evaluation engine, financial memory, KSmart, and MYDB.
 - [x] 9. Replace the public resume PDF with the latest supplied PDF and verify matching SHA256 hashes.
 - [x] 10. Run content verification, production build, OpenSpec validation, and page-level review.
-- [ ] 11. Deploy to Vercel production and verify `https://kanny.click` routes.
+- [x] 11. Deploy to Vercel production and verify `https://kanny.click` routes.
