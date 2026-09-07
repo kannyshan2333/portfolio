@@ -226,17 +226,31 @@ const checks = [
   ["public resume path exists", existsSync(join(root, "public", "resume", "shan-wenjie-resume.pdf"))],
   ["site links to resume PDF", /\/resume\/shan-wenjie-resume\.pdf/.test(srcText)],
 
-  ["includes evaluation engine", /通用AI评估和计量引擎/.test(allText)],
+  [
+    "uses the exact evaluation engine name",
+    /通用 AI 评测和计量引擎/.test(contentText) &&
+      /title:\s*["']通用 AI 评测和计量引擎["']/.test(evaluationEngineText),
+  ],
   ["includes financial memory service", /金融助手长期记忆服务/.test(allText)],
   ["includes Ksmart", /Ksmart/.test(allText)],
   ["includes MYDB", /MYDB/.test(allText)],
   ["does not include HiThinking CLI", !/HiThinking CLI|hithinking-cli/.test(allText)],
 
-  ["evaluation engine includes AgentRuntime", /AgentRuntime/.test(evaluationEngineText)],
-  ["evaluation engine includes TrialManager", /TrialManager/.test(evaluationEngineText)],
+  ["evaluation engine includes ReAct", /ReAct/.test(evaluationEngineText)],
+  ["evaluation engine includes Function Calling", /Function Calling/.test(evaluationEngineText)],
+  ["evaluation engine includes environment leases", /环境租约/.test(evaluationEngineText)],
+  [
+    "evaluation engine includes built-in Harness and external Agent modes",
+    /内置 Harness/.test(evaluationEngineText) && /外部 Agent/.test(evaluationEngineText),
+  ],
   ["evaluation engine includes External Harness", /External Harness/.test(evaluationEngineText)],
-  ["evaluation engine includes TerminalBench 2.0", /TerminalBench 2\.0/.test(evaluationEngineText)],
-  ["evaluation engine includes pass@k", /pass@k/.test(evaluationEngineText)],
+  ["evaluation engine includes Harbor", /Harbor/.test(evaluationEngineText)],
+  ["evaluation engine includes ForecastBench", /ForecastBench/.test(evaluationEngineText)],
+  ["evaluation engine includes Tau2", /Tau2/.test(evaluationEngineText)],
+  [
+    "public content excludes unsupported evaluation terms",
+    !/AgentRuntime|TrialManager|TerminalBench 2\.0|pass@k/.test(publicFacingText),
+  ],
 
   ["StockBuddy includes Cron state machine", /Job\/Run 状态机/.test(stockbuddyText)],
   ["StockBuddy includes CAS Claim", /CAS Claim/.test(stockbuddyText)],

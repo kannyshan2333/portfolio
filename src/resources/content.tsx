@@ -153,14 +153,13 @@ const about: About = {
         role: "Agent 开发",
         achievements: [
           <>
-            通用AI评估和计量引擎：建设 Agent
-            评测主链路，覆盖多轮推理、工具调用、环境租约、
-            验证执行与产物复盘；基于 AgentRuntime 状态机和 TrialManager
-            调度管理任务生命周期， 并通过 External Harness 接入
-            Tau2、TerminalBench 2.0 等外部评测任务。
+            通用 AI 评测和计量引擎：围绕 ReAct 与 Function Calling
+            建设评测执行链路，覆盖环境租约、 验证执行与产物复盘；支持内置
+            Harness、外部 Agent 双模式，并通过 External Harness 接入
+            Harbor、ForecastBench、Tau2 等评测任务。
           </>,
           <>
-            金融助手长期记忆服务：围绕用户画像、交互偏好、金融实体和投资事件建设结构化记忆，
+            金融助手长期记忆服务：围绕用户画像、交互偏好、实体状态和投资事件建设结构化记忆，
             通过 prepareTurn、commitTurn 与 MemoryPack
             完成跨轮召回和写入，并使用 SQLite sidecar 支持 STATE 覆盖、EVENT
             追加、用户隔离、敏感拒写、审计回放与删除治理。
@@ -193,8 +192,9 @@ const about: About = {
         description: (
           <>
             具备 Java、Go 服务端开发经验，熟悉 Spring
-            Boot、gRPC、GORM、MySQL、Redis、Kafka、
-            Elasticsearch，具备接口设计、任务调度与工程化落地经验。
+            Boot、gRPC、GORM、MySQL、Redis、Kafka、 Elasticsearch，理解
+            MVCC、缓存设计、消息异步解耦、全文检索与召回，具备接口设计、
+            任务调度与工程化落地经验。
           </>
         ),
         tags: [
@@ -254,7 +254,7 @@ const work: Work = {
   label: "项目",
   title: "项目经历",
   description:
-    "展示 StockBuddy、通用AI评估和计量引擎、金融助手长期记忆服务、KSmart 和 MYDB 的工程实现。",
+    "展示 StockBuddy、通用 AI 评测和计量引擎、金融助手长期记忆服务、KSmart 和 MYDB 的工程实现。",
 };
 
 const gallery: Gallery = {
