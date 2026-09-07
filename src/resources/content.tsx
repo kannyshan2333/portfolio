@@ -1,4 +1,13 @@
-import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
+import {
+  About,
+  Blog,
+  Gallery,
+  Home,
+  Newsletter,
+  Person,
+  Social,
+  Work,
+} from "@/types";
 
 const person: Person = {
   firstName: "文杰",
@@ -44,7 +53,7 @@ const home: Home = {
   label: "首页",
   title: "单文杰 | 后端开发",
   description:
-    "东南大学硕士在读，同花顺 NLP 部门后端开发实习生，专注 Java 后端、AI Agent 工程化、RAG 应用和数据库系统。",
+    "东南大学硕士在读，现于腾讯 FIT 部门实习，具备 Java、Go 后端系统与 AI Agent 工程化开发经验。",
   headline: <>把 AI Agent 做成稳定、可评测、可维护的工程系统</>,
   featured: {
     display: false,
@@ -53,11 +62,14 @@ const home: Home = {
   },
   subline: (
     <>
-      我是单文杰，东南大学电子信息硕士在读，目前在同花顺 NLP 部门参与 AI Agent 工程化项目。
+      我是单文杰，东南大学电子信息硕士在读，目前在腾讯 FIT 部门担任 AI Native
+      工程师实习生。
       <br />
-      这里记录我在评测平台、Agent CLI 记忆系统、RAG 和数据库内核项目里的设计细节。
+      主要使用 Java、Go 建设后端系统，并参与金融助手平台与 AI Agent
+      工程化能力建设。
       <br />
-      我更关注系统能不能被复现、被测试、被追踪，也能不能在复杂业务里长期维护。
+      这里记录任务调度、Agent 执行链路、长期记忆、RAG
+      和数据库内核项目中的工程实践。
     </>
   ),
 };
@@ -67,7 +79,7 @@ const about: About = {
   label: "关于",
   title: "关于单文杰",
   description:
-    "单文杰，东南大学电子信息硕士在读，同花顺 NLP 部门后端开发。",
+    "单文杰，东南大学电子信息硕士在读，腾讯 FIT 部门 AI Native 工程师实习生，求职方向为后端开发。",
   tableOfContent: {
     display: true,
     subItems: false,
@@ -85,13 +97,13 @@ const about: About = {
     description: (
       <>
         我是单文杰，东南大学电子信息硕士在读，本科毕业于南京信息工程大学机器人工程专业。
-        当前在浙江核新同花顺网络信息股份有限公司 NLP 部门担任 Java 后端开发实习生，
-        主要参与通用AI评估和计量引擎相关 AI 工程化项目。
+        当前在腾讯 FIT 部门担任 AI Native 工程师实习生，参与 StockBuddy
+        金融助手平台的后端系统与 AI Agent 工程化能力建设。
         <br />
         <br />
-        我会在项目页里补充更多上下文：为什么要这样设计、
-        我负责了哪段链路、系统如何保证稳定性和可回放性，以及项目里可以继续追问的技术点。
-        我的求职方向是 Java 后端、AI 应用工程化和 AI Agent 工程化。
+        我的开发经历覆盖 Java、Go 服务端、任务调度、实时通信、数据存储、RAG 与
+        Agent
+        执行链路，关注系统的稳定性、可观测性和可维护性。求职方向为后端开发。
       </>
     ),
   },
@@ -100,19 +112,58 @@ const about: About = {
     title: "实习经历",
     experiences: [
       {
-        company: "浙江核新同花顺网络信息股份有限公司 · NLP 部门",
-        timeframe: "2026.01 - 至今",
-        role: "后端开发",
+        company: "腾讯 · FIT 部门",
+        timeframe: "2026.06 - 至今",
+        role: "AI Native 工程师",
         achievements: [
           <>
-            通用AI评估和计量引擎：落地 Agent 评测主链路，覆盖多轮推理、工具调用、环境租约、
-            验证执行和产物复盘。围绕 AgentRuntime 状态机和 TrialManager 调度，把一次评测拆成可观察、
-            可重试、可归因的任务生命周期。
+            StockBuddy：面向腾讯自选股
+            APP、微证券小程序建设金融助手平台能力，覆盖金融问答、 报表与 K
+            线生成、模拟炒股等场景。
           </>,
           <>
-            外部评测框架接入：设计内置 Agent 与外部 Agent 双模式调度，并通过 External Harness
-            将 Harbor 等官方评测框架接入平台，统一配置翻译、Job 启动、进度观测和结果归一化。
-            已接入 Tau2、TerminalBench 2.0 等任务，并支持 pass@k 等指标统计。
+            负责中心化 Cron 服务设计与建设，基于 Job/Run 状态机、事务、CAS Claim
+            与多层幂等机制， 统一任务触发、重试、取消、超时收口和结果投递。
+          </>,
+          <>
+            设计 OpenClaw Cron Provider 与 cron-bridge，使 Sandbox Cron
+            接入中心服务，并通过关闭 本地调度、稳定 ID
+            和失败关闭避免双调度与重复创建。
+          </>,
+          <>
+            建设 Agent 生命周期埋点与 Append-only Checkpoint
+            执行轨迹，支持过程可视化和失败定位， 并与业务状态机解耦。
+          </>,
+          <>
+            基于 WebSocket、Redis 建设多 Session
+            对话链路，实现同会话串行、跨会话并行、消息路由、
+            定向投递和多端状态同步。
+          </>,
+          <>
+            基于 COS、MySQL
+            建设用户文件空间与图片上传、回传闭环，支持会话关联、幂等与权限控制，
+            并补充回答点赞、点踩反馈能力。
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "浙江核新同花顺网络信息股份有限公司 · NLP 部门",
+        timeframe: "2026.01 - 2026.05",
+        role: "Agent 开发",
+        achievements: [
+          <>
+            通用AI评估和计量引擎：建设 Agent
+            评测主链路，覆盖多轮推理、工具调用、环境租约、
+            验证执行与产物复盘；基于 AgentRuntime 状态机和 TrialManager
+            调度管理任务生命周期， 并通过 External Harness 接入
+            Tau2、TerminalBench 2.0 等外部评测任务。
+          </>,
+          <>
+            金融助手长期记忆服务：围绕用户画像、交互偏好、金融实体和投资事件建设结构化记忆，
+            通过 prepareTurn、commitTurn 与 MemoryPack
+            完成跨轮召回和写入，并使用 SQLite sidecar 支持 STATE 覆盖、EVENT
+            追加、用户隔离、敏感拒写、审计回放与删除治理。
           </>,
         ],
         images: [],
@@ -141,23 +192,21 @@ const about: About = {
         title: "传统后端",
         description: (
           <>
-            熟悉 Java 基础、JUC 并发、JVM 内存模型、常用数据结构与算法；熟悉 Spring Boot
-            后端服务开发，具备接口设计、分层架构、异常处理、权限控制与工程化落地经验。熟悉
-            MySQL、Redis、Kafka、Elasticsearch 等常用中间件，理解 MVCC、缓存设计、消息异步解耦、
-            全文检索与召回等机制。
+            具备 Java、Go 服务端开发经验，熟悉 Spring
+            Boot、gRPC、GORM、MySQL、Redis、Kafka、
+            Elasticsearch，具备接口设计、任务调度与工程化落地经验。
           </>
         ),
         tags: [
           { name: "Java" },
-          { name: "JUC" },
-          { name: "JVM" },
+          { name: "Go" },
           { name: "Spring Boot" },
+          { name: "gRPC" },
+          { name: "GORM" },
           { name: "MySQL" },
           { name: "Redis" },
           { name: "Kafka" },
           { name: "Elasticsearch" },
-          { name: "MVCC" },
-          { name: "RBAC" },
         ],
         images: [],
       },
@@ -165,22 +214,26 @@ const about: About = {
         title: "AI Agent / AI 应用工程化",
         description: (
           <>
-            熟悉 LangChain4j、Spring AI 等 AI 应用开发框架，独立开发过涉及 RAG、Agent Loop、
-            Tool Calling、沙箱执行、MCP 的智能体应用。能利用 Cursor、Claude Code、Codex
-            等 AI 编程工具开发全栈项目，掌握 MCP Server 和 Agent Skills 的开发与发布；熟悉
-            Vibe Coding、SDD、Harness Engineering 和 OpenSpec 等 AI 编程模式。
+            熟悉 LangChain4j，具备 RAG、Agent Loop、Tool Calling、沙箱执行与 MCP
+            应用开发经验； 使用 Cursor、Claude Code 开发全栈项目，掌握 MCP
+            Server、Agent Skills、Vibe Coding、 SDD、Harness Engineering 与
+            OpenSpec。
           </>
         ),
         tags: [
+          { name: "LangChain4j" },
           { name: "RAG" },
           { name: "Agent Loop" },
           { name: "Tool Calling" },
+          { name: "沙箱" },
           { name: "MCP" },
-          { name: "LangChain4j" },
-          { name: "Spring AI" },
           { name: "Cursor" },
           { name: "Claude Code" },
-          { name: "Codex" },
+          { name: "MCP Server" },
+          { name: "Agent Skills" },
+          { name: "Vibe Coding" },
+          { name: "SDD" },
+          { name: "Harness Engineering" },
           { name: "OpenSpec" },
         ],
         images: [],
@@ -201,7 +254,7 @@ const work: Work = {
   label: "项目",
   title: "项目经历",
   description:
-    "补充展示通用AI评估和计量引擎、HiThinking CLI、Ksmart 企业级 RAG 知识库平台、MYDB 手写数据库等项目细节。",
+    "展示 StockBuddy、通用AI评估和计量引擎、金融助手长期记忆服务、KSmart 和 MYDB 的工程实现。",
 };
 
 const gallery: Gallery = {
