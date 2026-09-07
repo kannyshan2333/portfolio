@@ -101,6 +101,8 @@ const contentSource = ts.createSourceFile(
 const homeObject = findConstObject(contentSource, "home");
 const homeDescriptionText = getPropertyText(contentSource, homeObject, "description");
 const homeSublineText = getPropertyText(contentSource, homeObject, "subline");
+const normalizedHomeDescriptionText = homeDescriptionText.replace(/\s+/g, " ");
+const normalizedHomeSublineText = homeSublineText.replace(/\s+/g, " ");
 
 const aboutObject = findConstObject(contentSource, "about");
 const workObject = getObjectProperty(aboutObject, "work");
@@ -115,6 +117,13 @@ const tencentExperience = experienceObjects[tencentExperienceIndex];
 const tencentCompanyText = getPropertyText(contentSource, tencentExperience, "company");
 const tencentRoleText = getPropertyText(contentSource, tencentExperience, "role");
 const tencentTimeframeText = getPropertyText(contentSource, tencentExperience, "timeframe");
+const tonghuashunExperience = experienceObjects[tonghuashunExperienceIndex];
+const tonghuashunRoleText = getPropertyText(contentSource, tonghuashunExperience, "role");
+const tonghuashunAchievementsText = getPropertyText(
+  contentSource,
+  tonghuashunExperience,
+  "achievements",
+).replace(/\s+/g, " ");
 
 const technicalObject = getObjectProperty(aboutObject, "technical");
 const skillCategoryObjects = getObjectArrayProperty(technicalObject, "skills");
@@ -126,6 +135,8 @@ const skillCategoryTitles = skillCategories.map(({ title }) => title);
 const skillCategoryBodies = new Map(skillCategories.map(({ title, body }) => [title, body]));
 const backendSkillsText = skillCategoryBodies.get("传统后端") ?? "";
 const aiAgentSkillsText = skillCategoryBodies.get("AI Agent / AI 应用工程化") ?? "";
+const normalizedBackendSkillsText = backendSkillsText.replace(/\s+/g, " ");
+const normalizedAiAgentSkillsText = aiAgentSkillsText.replace(/\s+/g, " ");
 
 const publicFacingFiles = [
   "src/resources/content.tsx",
@@ -205,6 +216,18 @@ const checks = [
       /(?:实习|AI Native)/.test(homeSublineText),
   ],
   [
+    "home description covers backend and AI Agent positioning",
+    ["Java", "Go", "后端系统", "AI Agent 工程化"].every((term) =>
+      normalizedHomeDescriptionText.includes(term),
+    ),
+  ],
+  [
+    "home subline covers backend and AI Agent positioning",
+    ["Java", "Go", "后端系统", "AI Agent 工程化"].every((term) =>
+      normalizedHomeSublineText.includes(term),
+    ),
+  ],
+  [
     "home does not present Tonghuashun as current",
     !/(?:目前|当前)[^，。；;]{0,20}同花顺|同花顺[^，。；;]{0,20}(?:目前|当前|至今)/.test(
       `${homeDescriptionText}\n${homeSublineText}`,
@@ -220,6 +243,26 @@ const checks = [
   ["includes internship company", /浙江核新同花顺网络信息股份有限公司/.test(contentText)],
   ["includes NLP department", /NLP 部门/.test(allText)],
   ["includes Tonghuashun timeframe", /2026\.01 - 2026\.05/.test(contentText)],
+  ["Tonghuashun role is Agent development", tonghuashunRoleText === "Agent 开发"],
+  [
+    "Tonghuashun evaluation summary matches the latest resume",
+    [
+      "ReAct",
+      "Function Calling",
+      "环境租约",
+      "内置 Harness",
+      "外部 Agent",
+      "External Harness",
+      "Harbor",
+      "ForecastBench",
+      "Tau2",
+      "产物落盘与结果评估",
+    ].every((term) => tonghuashunAchievementsText.includes(term)),
+  ],
+  [
+    "Tonghuashun financial memory summary includes entity state",
+    /金融助手长期记忆服务.*实体状态/.test(tonghuashunAchievementsText),
+  ],
 
   ["uses correct email", /shanwenjie2333@163\.com/.test(allText)],
   ["uses correct phone", /15962018227/.test(allText)],
@@ -306,9 +349,24 @@ const checks = [
       .every((skill) => backendSkillsText.includes(skill)),
   ],
   [
+    "backend skills include data structures and algorithms",
+    normalizedBackendSkillsText.includes("数据结构与算法"),
+  ],
+  [
     "AI Agent skills match the latest resume",
     ["LangChain4j", "RAG", "Agent Loop", "Tool Calling", "MCP", "Cursor", "Claude Code", "OpenSpec"]
       .every((skill) => aiAgentSkillsText.includes(skill)),
+  ],
+  [
+    "AI Agent skills include the complete engineering toolchain",
+    [
+      "沙箱执行",
+      "MCP Server",
+      "Agent Skills",
+      "Vibe Coding",
+      "SDD",
+      "Harness Engineering",
+    ].every((skill) => normalizedAiAgentSkillsText.includes(skill)),
   ],
   ["project detail headings are Chinese", /## 项目背景/.test(allText) && /## 我的职责/.test(allText) && /## 技术栈/.test(allText)],
   ["project detail pages do not use interview talking-point sections", !/## 可聊点|面试里|可以深入聊|适合展开聊/.test(allText)],

@@ -154,7 +154,7 @@ const about: About = {
         achievements: [
           <>
             通用 AI 评测和计量引擎：围绕 ReAct 与 Function Calling
-            建设评测执行链路，覆盖环境租约、 验证执行与产物复盘；支持内置
+            建设评测执行链路，覆盖环境租约、验证执行、产物落盘与结果评估；支持内置
             Harness、外部 Agent 双模式，并通过 External Harness 接入
             Harbor、ForecastBench、Tau2 等评测任务。
           </>,
@@ -191,10 +191,9 @@ const about: About = {
         title: "传统后端",
         description: (
           <>
-            具备 Java、Go 服务端开发经验，熟悉 Spring
-            Boot、gRPC、GORM、MySQL、Redis、Kafka、 Elasticsearch，理解
-            MVCC、缓存设计、消息异步解耦、全文检索与召回，具备接口设计、
-            任务调度与工程化落地经验。
+            具备 Java、Go 服务端开发经验，掌握常用数据结构与算法，熟悉 Spring
+            Boot、gRPC、GORM、MySQL、Redis、Kafka、Elasticsearch，理解
+            MVCC、缓存设计、消息异步解耦、全文检索与召回，具备接口设计、任务调度与工程化落地经验。
           </>
         ),
         tags: [
