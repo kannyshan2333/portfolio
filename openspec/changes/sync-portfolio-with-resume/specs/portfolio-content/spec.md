@@ -1,135 +1,102 @@
 ## ADDED Requirements
 
-### Requirement: Portfolio content matches the updated resume
+### Requirement: Portfolio identity and timeline match the latest resume
 
-The portfolio SHALL reflect the updated resume at `C:\Users\admin\Desktop\单文杰 (1).pdf` as the source of truth for public positioning, skills, internship content, selected work, and resume download.
+The portfolio SHALL use `C:\Users\admin\Desktop\单文杰_东南大学_后端开发_秋招简历 (1).pdf` as the public source of truth.
 
-#### Scenario: Updated role and profile are visible
+#### Scenario: Current profile is visible
 
-- **GIVEN** a visitor opens the portfolio Home or About page
-- **WHEN** they read the profile content
-- **THEN** the site communicates `后端开发` positioning
-- **AND** the site identifies 单文杰 as an 东南大学硕士 student and 浙江核新同花顺 AI Agent intern
-- **AND** the site does not show stale template identities or `LuN3cy`
+- **GIVEN** a visitor opens Home or About
+- **WHEN** profile content renders
+- **THEN** the site presents 单文杰 as `后端开发`
+- **AND** identifies Tencent FIT as the current internship
+- **AND** identifies Tonghuashun NLP as a previous internship
+- **AND** does not describe the resume or suggest interview talking points
 
-#### Scenario: Home hero is person-first
+#### Scenario: Internship order and dates are correct
 
-- **GIVEN** a visitor opens the Home page
-- **WHEN** the first viewport renders
-- **THEN** the hero prioritizes 单文杰's identity, role, direction, and navigation actions
-- **AND** the hero does not show a single-project-specific featured badge
-- **AND** any selected project promotion appears below the hero or on the Work page instead of dominating the first viewport
+- **GIVEN** the About internship section renders
+- **WHEN** experiences are listed
+- **THEN** `腾讯 · FIT 部门 · AI Native 工程师 · 2026.06 - 至今` appears first
+- **AND** `同花顺 · NLP 部门 · Agent 开发 · 2026.01 - 2026.05` appears second
 
-#### Scenario: Skills match resume categories
+### Requirement: Skills use two resume-aligned groups
 
-- **GIVEN** a visitor opens the About page
-- **WHEN** they read the skills section
-- **THEN** the site includes Java 后端, 中间件与存储, AI Agent 工程化, AI 应用开发, and 工程工具 categories
-- **AND** the skills mention representative terms from the resume including JUC, JVM, MVCC, Tool Calling, MCP, 长期记忆, Trace, Embedding, BM25, Rerank, Prompt, Spring AI, mem0, Docker, Git, Linux, Cursor, Claude Code, Codex, and OpenSpec
+The skills section SHALL contain exactly `传统后端` and `AI Agent / AI 应用工程化`.
 
-### Requirement: Internship section includes both updated internship projects
+#### Scenario: Backend skills are complete
 
-The portfolio SHALL show both internship projects from the updated resume under the 同花顺/NLP department internship context.
+- **GIVEN** a visitor reads `传统后端`
+- **THEN** the content includes Java, Go, Spring Boot, gRPC, GORM, MySQL, Redis, Kafka, Elasticsearch, data structures and algorithms, MVCC, caching, asynchronous messaging, full-text retrieval, interface design, task scheduling, and engineering delivery
 
-#### Scenario: AI evaluation engine internship project is current
+#### Scenario: AI engineering skills are complete
 
-- **GIVEN** a visitor opens the About page or 通用AI评估和计量引擎 work page
-- **WHEN** they read the 通用AI评估和计量引擎 content
-- **THEN** the site describes 通用AI评估和计量引擎 as a configuration-driven AI Agent evaluation platform for internal financial models, general LLMs, and Agent Benchmark scenarios
-- **AND** the site mentions Trace 采集, model inference, tool calls, sandbox execution, verification results, external harness integration, and failure attribution
+- **GIVEN** a visitor reads `AI Agent / AI 应用工程化`
+- **THEN** the content includes LangChain4j, RAG, Agent Loop, Tool Calling, sandbox execution, MCP, Cursor, Claude Code, MCP Server, Agent Skills, Vibe Coding, SDD, Harness Engineering, and OpenSpec
 
-#### Scenario: Financial memory internship project is present
+### Requirement: Work list matches selected resume projects
 
-- **GIVEN** a visitor opens the About page or Work page
-- **WHEN** they read internship or selected work content
-- **THEN** the site includes `金融助手长期记忆服务`
-- **AND** the site describes it as a mem0 fork-based long-term memory service for investment-advisor AI Agents
-- **AND** the site mentions user profile, interaction preference, financial entity state, historical investment events, memory write, recall, filter, audit, and replay
+The Work page SHALL expose exactly the resume-selected projects in the approved priority order.
 
-### Requirement: Work list uses resume-aligned selected projects
-
-The Work page SHALL expose selected projects that match the updated resume naming and priority.
-
-#### Scenario: Work page project set is correct
+#### Scenario: Project set and order are correct
 
 - **GIVEN** a visitor opens `/work`
-- **WHEN** the work list renders
-- **THEN** it includes 通用AI评估和计量引擎, 金融助手长期记忆服务, Ksmart, and MYDB
-- **AND** it does not publicly show `PaiSmart`
-- **AND** 通用AI评估和计量引擎 and Financial Memory are identifiable as internship projects
-- **AND** Ksmart and MYDB are identifiable as project experience or independent projects
+- **WHEN** projects render
+- **THEN** the order is StockBuddy, 通用 AI 评测和计量引擎, 金融助手长期记忆服务, KSmart, MYDB
+- **AND** HiThinking CLI is absent from content, generated routes, and project assets
 
-#### Scenario: Ksmart replaces PaiSmart
+### Requirement: StockBuddy provides resume-backed engineering depth
 
-- **GIVEN** the site source and public pages are built
-- **WHEN** content is searched
-- **THEN** public-facing source SHALL use `Ksmart`
-- **AND** public-facing source SHALL NOT use `PaiSmart`
-- **AND** the Ksmart page SHALL describe an enterprise RAG knowledge-base platform using Spring Boot 3.4, Spring AI, Elasticsearch 8, Kafka, Redis, and MinIO
+The StockBuddy detail page SHALL explain only the architecture and responsibilities supported by the latest resume.
 
-### Requirement: Project detail pages include resume-specific technical depth
+#### Scenario: StockBuddy detail renders
 
-Each selected work detail page SHALL include concrete architecture, responsibility, and outcome details from the updated resume.
+- **GIVEN** a visitor opens `/work/stockbuddy`
+- **THEN** the page covers Job/Run state, CAS Claim, idempotency, OpenClaw Cron Provider, cron-bridge, append-only checkpoints, multi-Session WebSocket/Redis messaging, COS/MySQL user file space, and answer feedback
+- **AND** it does not invent performance or business metrics
 
-#### Scenario: AI evaluation engine detail includes runtime architecture
+### Requirement: Tonghuashun projects use the latest resume facts
 
-- **GIVEN** a visitor opens the 通用AI评估和计量引擎 work detail page
-- **WHEN** they read the architecture and implementation sections
-- **THEN** the page mentions AgentRuntime, TrialManager, External Harness, Harbor or Docker sandbox abstraction, Tool IR, Tau2, TerminalBench 2.0, SWE-bench-style tasks, ForecastBench, pass@k, and structured scoring
+The evaluation and financial-memory project pages SHALL use the latest Tonghuashun internship facts and terminology.
 
-#### Scenario: Financial memory detail includes memory architecture
+#### Scenario: Evaluation engine detail renders
 
-- **GIVEN** a visitor opens the Financial Memory work detail page
-- **WHEN** they read the architecture and implementation sections
-- **THEN** the page mentions mem0, MIRIX, typed memory, UserCore, InteractionPreference, FinancialEntityFact, InvestmentEvent, prepareTurn, commitTurn, decisionToken, turnHash, SQLite sidecar, memory_record_index, state_index, audit_log, STATE overwrite, EVENT append, soft delete, export, replay, consistency check, OpenSpec, and TDD
+- **GIVEN** a visitor opens `/work/gage`
+- **THEN** the title is `通用 AI 评测和计量引擎`
+- **AND** the page covers ReAct, Function Calling, environment leases, built-in Harness/external Agent modes, External Harness, Harbor, ForecastBench, and Tau2
+- **AND** public content does not present AgentRuntime, TrialManager, TerminalBench 2.0, or pass@k as current resume facts
 
-#### Scenario: Ksmart detail includes RAG and auth implementation
+#### Scenario: Financial memory detail renders
 
-- **GIVEN** a visitor opens the Ksmart work detail page
-- **WHEN** they read the architecture and implementation sections
-- **THEN** the page mentions MinIO, Kafka, Tika, text splitting, Embedding, index writing, Redis Bitmap, BM25, vector retrieval, Rerank, Spring Security, JWT, RBAC, and SSE streaming answers
+- **GIVEN** a visitor opens `/work/financial-memory`
+- **THEN** the page covers user profile, interaction preference, entity state, investment event, prepareTurn, commitTurn, MemoryPack, SQLite sidecar, STATE overwrite, EVENT append, user isolation, state filtering, sensitive-write rejection, audit replay, and deletion governance
+- **AND** it does not reuse HiThinking CLI concepts
 
-#### Scenario: MYDB detail includes database internals and performance result
+### Requirement: Latest resume is downloadable
 
-- **GIVEN** a visitor opens the MYDB work detail page
-- **WHEN** they read the architecture and implementation sections
-- **THEN** the page mentions Java NIO FileChannel, ByteBuffer, DataManager, B+ tree clustered index, WAL, 2PL, MVCC, repeatable read, SQL parser, custom Socket protocol, CRUD, multi-client connections, 60k-record pressure test, full scan around 120ms, and indexed query around 1ms
+The portfolio SHALL publish the supplied autumn-recruitment resume as its downloadable resume asset.
 
-### Requirement: Updated resume PDF is downloadable
+#### Scenario: Resume PDF identity matches
 
-The portfolio SHALL provide the optimized resume PDF as a static downloadable asset.
+- **GIVEN** a visitor activates the Chinese resume link
+- **THEN** it points to `/resume/shan-wenjie-resume.pdf`
+- **AND** the public file has the same SHA256 hash as `C:\Users\admin\Desktop\单文杰_东南大学_后端开发_秋招简历 (1).pdf`
 
-#### Scenario: Resume download exists
+### Requirement: Public experience remains Chinese and silent
 
-- **GIVEN** the site is built
-- **WHEN** a visitor activates the resume link
-- **THEN** the link points to `/resume/shan-wenjie-resume.pdf`
-- **AND** the file exists under `public/resume/shan-wenjie-resume.pdf`
-- **AND** the file content comes from `C:\Users\admin\Desktop\单文杰 (1).pdf`
+The portfolio SHALL retain Chinese public controls and SHALL NOT include background audio behavior.
 
-### Requirement: Background audio is absent
+#### Scenario: Template labels and audio remain absent
 
-The portfolio SHALL NOT include background music or audio controls.
+- **GIVEN** any public page renders
+- **THEN** navigation, actions, section headings, and project headings are Chinese
+- **AND** no background audio, autoplay, remote music source, or third-party music widget is present
 
-#### Scenario: Site has no audio behavior
+### Requirement: Automated verification prevents drift
 
-- **GIVEN** a visitor opens any portfolio page
-- **WHEN** the page first loads
-- **THEN** no audio plays automatically
-- **AND** no music control is rendered
-- **AND** no request is made for `/audio/focus-loop.mp3`
-- **AND** the source does not include `<audio>`, `autoPlay`, remote audio URLs, playlist embeds, or third-party music widgets
+The repository SHALL include executable checks that fail when public content diverges from these requirements.
 
-### Requirement: Verification prevents resume drift
-
-The project SHALL include automated checks that detect stale portfolio content after the resume sync.
-
-#### Scenario: Content verification checks resume terms
+#### Scenario: Content verification is green
 
 - **GIVEN** a developer runs `npm run verify:content`
-- **WHEN** the command scans site source and public assets
-- **THEN** it passes only if updated resume terms are present, including 通用AI评估和计量引擎, Ksmart, 金融助手长期记忆服务, mem0, AgentRuntime, TrialManager, External Harness, TerminalBench 2.0, pass@k, Spring Security, JWT, RBAC, Redis Bitmap, SSE, DataManager, PageCache, 120ms, and 1ms
-- **AND** it fails if public-facing content still includes `PaiSmart`
-- **AND** it fails if `/resume/shan-wenjie-resume.pdf` is missing
-- **AND** it fails if English Magic Portfolio template labels return to public-facing UI
-- **AND** it fails if background music or audio behavior returns
+- **THEN** it passes only when the timeline, two skill groups, five-project order, project-specific facts, PDF path, Chinese UI, removed HiThinking files, and no-audio behavior match these requirements
