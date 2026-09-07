@@ -1,6 +1,6 @@
 ---
-title: "通用AI评估和计量引擎"
-summary: "面向内部金融大模型、通用 LLM 和通用 Agent Benchmark 的配置驱动评测平台，覆盖模型评测、预测类概率评测、代码修复型 Agent 和多轮对话 Agent。"
+title: "通用 AI 评测和计量引擎"
+summary: "面向内部 LLM、通用 LLM 与 Agent 的配置驱动评测平台，统一管理数据、模型、Agent、环境、指标与任务。"
 publishedAt: "2026-05-06"
 image: "/images/projects/gage-cover.svg"
 tag: "实习项目"
@@ -8,33 +8,27 @@ tag: "实习项目"
 
 ## 项目背景
 
-这个项目服务于同花顺内部 AI Agent 和金融大模型评测场景。普通调用链只能证明模型“能跑”，但评测平台需要回答更工程化的问题：任务是否可复现、工具调用是否正确、环境是否隔离、验证结果是否可信、失败原因能否回放。
-
-因此系统不是单纯的模型接口封装，而是一套围绕 Trace 采集、模型推理、工具调用、沙箱执行、验证评分和产物复盘构建的评测闭环。它既支持静态模型评测，也支持代码修复型 Agent、多轮对话 Agent 和预测类概率评测。
+不同模型和 Agent 任务的执行协议、运行环境与指标格式并不一致。这个项目通过配置驱动的方式统一管理数据、模型、Agent、环境、指标和评测任务，让预测评测、代码修复 Agent 与多轮对话 Agent 能进入同一套执行流程。
 
 ## 我的职责
 
-我参与后端与 Agent 工程化开发，重点负责评测执行主链路：AgentRuntime 状态机、TrialManager 调度、工具中间表示、外部评测框架接入、验证评分和产物收集。
-
-实际工作里我更关注三件事：一次评测如何被稳定调度，外部 Agent 或官方 Benchmark 如何接入统一平台，以及失败后如何通过日志、trace、补丁和 artifacts 定位原因。
+我参与 Agent 评测主流程和外部评测任务接入，负责统一 ReAct、Function Calling、环境租约、验证执行、产物落盘与结果评估，并完成不同执行模式和外部评测框架之间的协议适配。
 
 ## 系统拆解
 
-- **AgentRuntime** 负责多轮推理、工具调用、结果回注、终止判断和异常中断，支持平台内置 Agent 执行和外部 Agent 委托执行两种模式。
-- **TrialManager** 管理单次评测任务生命周期，包括初始化、环境租约、执行、超时、重试、结果收集和失败归因。
-- **External Harness** 将 Harbor 等官方评测框架接入平台，统一完成配置翻译、Job 启动、进度观测和结果归一化。
-- **Tool IR** 定义工具描述、调用参数和执行结果的中间表示，解耦 Agent 推理层与具体工具实现。
-- **Verifier** 执行补丁验证、测试运行和结构化评分，输出 pass@k、resolve rate、Brier score 等指标。
-- **ArtifactSink** 持久化日志、trace、patch、截图和任务产物，便于复盘和横向对比。
+- **评测主流程**：串联 Agent 推理、工具调用、环境租约、验证执行、产物落盘和结果评估，形成端到端评测闭环。
+- **双模式调度**：根据任务选择内置 Harness 或外部 Agent 执行，并统一执行协议与结果格式。
+- **External Harness**：将 Harbor 等外部评测框架的配置转换、Job 启动、进度观测和结果整理接入平台。
+- **任务适配**：为 ForecastBench、Tau2 等任务补充配置适配，覆盖预测评测、代码修复 Agent、多轮对话 Agent 和指标统计。
 
 ## 关键实现
 
-- 设计 AgentRuntime 状态机，把“模型思考、工具调用、环境执行、结果回注、是否结束”拆成明确状态，避免多轮执行流程散落在业务代码里。
-- 实现内置 Agent 与外部 Agent 双模式调度：平台驱动模式用于内部 Agent，委托模式用于对接外部 Agent 服务和官方评测框架。
-- 接入 Tau2、TerminalBench 2.0、SWE-bench 类代码修复任务和 ForecastBench 类预测评测任务，覆盖 patch 生成、真实 artifacts 解析和概率评估。
-- 通过 Harbor / Docker 沙箱抽象统一 exec、upload、download、read、write、describe 等环境操作，降低不同环境 provider 的接入成本。
-- 构建结构化评分与结果归一化流程，让不同 Benchmark 的结果能以统一字段进入后续统计和可视化链路。
+- 统一 ReAct 与 Function Calling 的执行链路，使不同 Agent 交互方式共享环境、验证和结果处理能力。
+- 将环境租约纳入任务生命周期，集中处理评测环境的获取、使用与释放。
+- 设计内置 Harness 与外部 Agent 双模式调度，减少不同执行方接入时对主流程的侵入。
+- 通过 External Harness 对接 Harbor，统一外部任务的配置转换、启动、进度观测与结果整理。
+- 完成 ForecastBench、Tau2 等任务适配，使不同任务类型以一致的配置和结果格式进入平台。
 
 ## 技术栈
 
-Python、AgentRuntime、Tool Calling、MCP、Docker、YAML、Harbor、Tau2、TerminalBench 2.0、SWE-bench Pro、ForecastBench
+Python、ReAct、Function Calling、External Harness、Harbor、ForecastBench、Tau2

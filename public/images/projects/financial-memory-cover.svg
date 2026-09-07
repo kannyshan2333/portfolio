@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#0a0c0f"/>
+  <rect x="72" y="72" width="1056" height="531" rx="8" fill="#11151a" stroke="#30363d"/>
+  <text x="112" y="142" fill="#67dce8" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">LONG-TERM MEMORY SERVICE</text>
+  <text x="112" y="224" fill="#f4f6f7" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="800">金融助手长期记忆服务</text>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="112" y="340" width="230" height="82" rx="6" fill="#171c22" stroke="#4b5563"/>
+    <text x="227" y="389" fill="#dce2e7" font-size="20">prepareTurn</text>
+    <path d="M342 381H432" stroke="#67dce8" stroke-width="3"/>
+    <path d="M422 372L434 381L422 390" fill="none" stroke="#67dce8" stroke-width="3"/>
+    <rect x="434" y="340" width="230" height="82" rx="6" fill="#171c22" stroke="#67dce8"/>
+    <text x="549" y="389" fill="#dce2e7" font-size="20">MemoryPack</text>
+    <path d="M664 381H754" stroke="#67dce8" stroke-width="3"/>
+    <path d="M744 372L756 381L744 390" fill="none" stroke="#67dce8" stroke-width="3"/>
+    <rect x="756" y="340" width="230" height="82" rx="6" fill="#171c22" stroke="#4b5563"/>
+    <text x="871" y="389" fill="#dce2e7" font-size="20">commitTurn</text>
+    <rect x="434" y="486" width="230" height="62" rx="6" fill="#171c22" stroke="#4b5563"/>
+    <text x="549" y="524" fill="#9da7b3" font-size="18">SQLite sidecar</text>
+    <text x="856" y="524" fill="#67dce8" font-size="18">STATE overwrite · EVENT append</text>
+  </g>
+</svg>

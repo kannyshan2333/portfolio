@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#090b0d"/>
+  <rect x="72" y="72" width="1056" height="531" rx="8" fill="#101419" stroke="#2f3740"/>
+  <text x="112" y="142" fill="#69e4ef" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">TENCENT FIT · FINANCIAL ASSISTANT</text>
+  <text x="112" y="230" fill="#f5f7f8" font-family="Inter, Arial, sans-serif" font-size="70" font-weight="800">StockBuddy</text>
+  <text x="112" y="282" fill="#98a4b2" font-family="Inter, Arial, sans-serif" font-size="24">Cron Control Plane</text>
+  <g font-family="Inter, Arial, sans-serif" font-size="19" text-anchor="middle">
+    <rect x="112" y="384" width="180" height="78" rx="6" fill="#171c22" stroke="#4a5663"/>
+    <text x="202" y="431" fill="#e6ebef">Job</text>
+    <path d="M292 423H362" stroke="#69e4ef" stroke-width="3"/>
+    <path d="M352 414L364 423L352 432" fill="none" stroke="#69e4ef" stroke-width="3"/>
+    <rect x="364" y="384" width="180" height="78" rx="6" fill="#171c22" stroke="#4a5663"/>
+    <text x="454" y="431" fill="#e6ebef">Run</text>
+    <path d="M544 423H614" stroke="#69e4ef" stroke-width="3"/>
+    <path d="M604 414L616 423L604 432" fill="none" stroke="#69e4ef" stroke-width="3"/>
+    <rect x="616" y="384" width="200" height="78" rx="6" fill="#171c22" stroke="#4a5663"/>
+    <text x="716" y="431" fill="#e6ebef">Checkpoint</text>
+    <path d="M816 423H886" stroke="#69e4ef" stroke-width="3"/>
+    <path d="M876 414L888 423L876 432" fill="none" stroke="#69e4ef" stroke-width="3"/>
+    <rect x="888" y="384" width="200" height="78" rx="6" fill="#171c22" stroke="#4a5663"/>
+    <text x="988" y="431" fill="#e6ebef">Delivery</text>
+  </g>
+  <text x="112" y="540" fill="#6f7b87" font-family="Inter, Arial, sans-serif" font-size="18">CAS Claim · WebSocket · Redis · COS</text>
+</svg>
