@@ -1,41 +1,40 @@
 ---
 title: "通用AI评估和计量引擎"
-summary: "面向 AI Agent 的执行、评估与计量引擎，覆盖 SWE-bench Pro、TerminalBench 2.0、ForecastBench 等 Benchmark。"
+summary: "面向内部金融大模型、通用 LLM 和通用 Agent Benchmark 的配置驱动评测平台，覆盖模型评测、预测类概率评测、代码修复型 Agent 和多轮对话 Agent。"
 publishedAt: "2026-05-06"
 image: "/images/projects/gage-cover.svg"
-tag: "Internship Project"
+tag: "实习项目"
 ---
 
-## Overview
+## 项目背景
 
-通用AI评估和计量引擎面向 AI Agent 的执行、评估与计量场景，服务于同花顺内部金融模型、问财类 AI 投资助手和 post-training 数据构建。系统覆盖 Trace 采集、模型推理、工具调用、沙箱执行、验证结果和失败归因的完整闭环。
+这个项目服务于同花顺内部 AI Agent 和金融大模型评测场景。普通调用链只能证明模型“能跑”，但评测平台需要回答更工程化的问题：任务是否可复现、工具调用是否正确、环境是否隔离、验证结果是否可信、失败原因能否回放。
 
-## My Role
+因此系统不是单纯的模型接口封装，而是一套围绕 Trace 采集、模型推理、工具调用、沙箱执行、验证评分和产物复盘构建的评测闭环。它既支持静态模型评测，也支持代码修复型 Agent、多轮对话 Agent 和预测类概率评测。
 
-我参与后端与 Agent 工程化开发，重点负责 AgentRuntime 状态机、TrialManager 调度、Tool IR 路由、BenchmarkKit 评测接入和 Verifier 评分模块。
+## 我的职责
 
-## Architecture
+我参与后端与 Agent 工程化开发，重点负责评测执行主链路：AgentRuntime 状态机、TrialManager 调度、工具中间表示、外部评测框架接入、验证评分和产物收集。
 
-- **AgentRuntime** 负责多轮推理、工具调用、结果回注、终止判断和异常中断，支持 framework_loop 和 delegated 双模式执行。
-- **TrialManager** 管理单次评测任务的完整生命周期：初始化、执行、超时、重试和结果收集。
-- **Harbor** 提供沙箱环境抽象，通过 BaseEnvironment / provider 层封装 exec / upload / download / read / write / describe 统一协议。
-- **Tool IR**（ToolSchemaIR / ToolCallIR / ToolResultIR）定义工具描述、调用和结果的中间表示，解耦 Agent 与具体工具实现。
-- **BenchmarkKit** 声明式接入新 Benchmark，统一数据集加载、任务分发和评分流程。
-- **Verifier** 执行补丁生成、测试验证和结构化评分，输出 resolve rate、pass@k 和 Brier 分数。
-- **ArtifactSink** 收集并持久化评测产物（日志、trace、补丁、截图），支持回放和对比分析。
+实际工作里我更关注三件事：一次评测如何被稳定调度，外部 Agent 或官方 Benchmark 如何接入统一平台，以及失败后如何通过日志、trace、补丁和 artifacts 定位原因。
 
-## Highlights
+## 系统拆解
 
-- 设计 AgentRuntime 状态机，支持 framework_loop 和 delegated 双模式调度，适配不同 Agent 架构。
-- 实现 Tool IR 中间表示层（ToolSchemaIR / ToolCallIR / ToolResultIR），解耦 Agent 推理与工具执行。
-- 通过 Harbor BaseEnvironment / provider 抽象，统一 Docker 沙箱和云端环境的 exec / upload / download / read / write / describe 协议。
-- 接入 SWE-bench Pro、TerminalBench 2.0、ForecastBench，覆盖代码生成、终端操作和预测评估场景。
-- 构建 Verifier 评分闭环，输出 resolve rate、pass@k 和 Brier 分数，支持失败归因和结果对比。
+- **AgentRuntime** 负责多轮推理、工具调用、结果回注、终止判断和异常中断，支持平台内置 Agent 执行和外部 Agent 委托执行两种模式。
+- **TrialManager** 管理单次评测任务生命周期，包括初始化、环境租约、执行、超时、重试、结果收集和失败归因。
+- **External Harness** 将 Harbor 等官方评测框架接入平台，统一完成配置翻译、Job 启动、进度观测和结果归一化。
+- **Tool IR** 定义工具描述、调用参数和执行结果的中间表示，解耦 Agent 推理层与具体工具实现。
+- **Verifier** 执行补丁验证、测试运行和结构化评分，输出 pass@k、resolve rate、Brier score 等指标。
+- **ArtifactSink** 持久化日志、trace、patch、截图和任务产物，便于复盘和横向对比。
 
-## Tech Stack
+## 关键实现
 
-Python, AgentRuntime, MCP, Docker, YAML, SWE-bench Pro, TerminalBench 2.0, ForecastBench
+- 设计 AgentRuntime 状态机，把“模型思考、工具调用、环境执行、结果回注、是否结束”拆成明确状态，避免多轮执行流程散落在业务代码里。
+- 实现内置 Agent 与外部 Agent 双模式调度：平台驱动模式用于内部 Agent，委托模式用于对接外部 Agent 服务和官方评测框架。
+- 接入 Tau2、TerminalBench 2.0、SWE-bench 类代码修复任务和 ForecastBench 类预测评测任务，覆盖 patch 生成、真实 artifacts 解析和概率评估。
+- 通过 Harbor / Docker 沙箱抽象统一 exec、upload、download、read、write、describe 等环境操作，降低不同环境 provider 的接入成本。
+- 构建结构化评分与结果归一化流程，让不同 Benchmark 的结果能以统一字段进入后续统计和可视化链路。
 
-## Outcome
+## 技术栈
 
-该项目让我系统理解了 AI Agent 从"能调用工具"到"能稳定评测"的工程差距，也强化了我对状态机、隔离执行、中间表示和评测闭环的设计经验。
+Python、AgentRuntime、Tool Calling、MCP、Docker、YAML、Harbor、Tau2、TerminalBench 2.0、SWE-bench Pro、ForecastBench

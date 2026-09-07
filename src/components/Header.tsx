@@ -11,10 +11,10 @@ import styles from "./Header.module.scss";
 
 type TimeDisplayProps = {
   timeZone: string;
-  locale?: string; // Optionally allow locale, defaulting to 'en-GB'
+  locale?: string;
 };
 
-const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" }) => {
+const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "zh-CN" }) => {
   const [currentTime, setCurrentTime] = useState("");
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export const Header = () => {
         }}
       >
         <Row paddingLeft="12" fillWidth vertical="center" textVariant="body-default-s">
-          {display.location && <Row s={{ hide: true }}>Nanjing, China</Row>}
+          {display.location && <Row s={{ hide: true }}>南京，中国</Row>}
         </Row>
         <Row fillWidth horizontal="center">
           <Row
@@ -171,7 +171,7 @@ export const Header = () => {
                 <ToggleButton
                   prefixIcon="email"
                   href="mailto:shanwenjie2333@163.com"
-                  label="Contact"
+                  label="联系"
                   selected={false}
                 />
               </Row>

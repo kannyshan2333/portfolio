@@ -96,7 +96,7 @@ export default function About() {
             <Avatar src={person.avatar} size="xl" />
             <Row gap="8" vertical="center">
               <Icon onBackground="accent-weak" name="globe" />
-              Nanjing, China
+              南京，中国
             </Row>
             {person.languages && person.languages.length > 0 && (
               <Row wrap gap="8">
@@ -133,7 +133,7 @@ export default function About() {
                 }}
               >
                 <Icon paddingLeft="12" name="calendar" onBackground="brand-weak" />
-                <Row paddingX="8">Schedule a call</Row>
+                <Row paddingX="8">预约沟通</Row>
                 <IconButton
                   href={about.calendar.link}
                   data-border="rounded"

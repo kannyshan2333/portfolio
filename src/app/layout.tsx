@@ -14,7 +14,6 @@ import {
   SpacingToken,
 } from "@once-ui-system/core";
 import { Footer, Header, RouteGuard, Providers } from "@/components";
-import { AmbientAudio } from "@/components/AmbientAudio";
 import { baseURL, effects, fonts, style, dataStyle, home } from "@/resources";
 
 export async function generateMetadata() {
@@ -36,7 +35,7 @@ export default async function RootLayout({
     <Flex
       suppressHydrationWarning
       as="html"
-      lang="en"
+      lang="zh-CN"
       fillWidth
       className={classNames(
         fonts.heading.variable,
@@ -164,7 +163,6 @@ export default async function RootLayout({
             </Flex>
           </Flex>
           <Footer />
-          <AmbientAudio />
         </Column>
       </Providers>
     </Flex>

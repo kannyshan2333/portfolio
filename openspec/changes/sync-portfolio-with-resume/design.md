@@ -11,7 +11,8 @@ The website should become a resume companion:
 - About carries the updated professional profile, skill groups, education, and internship timeline.
 - Work carries four case-study pages with deeper detail than the resume.
 - The updated PDF is available as a download.
-- Optional music exists as a small user-controlled enhancement, not as a primary experience.
+- Public UI labels are Chinese, while technical terms such as AgentRuntime, Spring Security, JWT, and RAG remain as domain terms.
+- Background music/audio is removed to keep the resume site professional and fast.
 
 ## Content Model
 
@@ -19,7 +20,7 @@ The website should become a resume companion:
 
 About should summarize the updated resume without copying every bullet verbatim. It should include:
 
-- Role: `JAVA 后端开发实习生 / AI Agent 开发`.
+- Role: `后端开发`.
 - Education: 东南大学 and 南京信息工程大学.
 - Skills:
   - Java 后端
@@ -39,7 +40,7 @@ About should summarize the updated resume without copying every bullet verbatim.
 Work should expose four selected works in this order:
 
 1. 通用AI评估和计量引擎
-2. Financial Memory Service
+2. 金融助手长期记忆服务
 3. Ksmart
 4. MYDB
 
@@ -62,20 +63,21 @@ The source PDF is `C:\Users\admin\Desktop\单文杰 (1).pdf`. Implementation sho
 public/resume/shan-wenjie-resume.pdf
 ```
 
-The site should link to `/resume/shan-wenjie-resume.pdf`. The link text should be `Download Resume` or `下载简历`.
+The site should link to `/resume/shan-wenjie-resume.pdf`. The visible link text should be Chinese, such as `简历` or `下载简历`.
 
-### Optional Music Control
+### Chinese Public Copy
 
-The site may include a small music control, but it must preserve resume-site professionalism:
+The site should not expose Magic Portfolio template labels in public-facing UI. Replace navigation labels, project actions, project detail headings, date labels, contact labels, and metadata titles with Chinese equivalents:
 
-- Audio is off by default.
-- Audio starts only after an explicit user click or keyboard activation.
-- The control is visually small and secondary, such as a bottom-right icon button.
-- The control has an accessible label such as `Play background music` / `Pause background music`.
-- The control persists play/pause state only within the current browser session unless implementation already has a user-preference pattern.
-- If no local file exists at `/audio/focus-loop.mp3`, the control should be hidden rather than showing a broken button.
-- No remote audio URLs, autoplay, playlist embeds, or third-party music widgets.
-- The audio file must be local, lightweight, and legally usable.
+- `Home` -> `首页`
+- `About` -> `关于`
+- `Work` / `Projects` -> `项目` / `项目经历`
+- `Profile` -> `个人简介`
+- `Internship` -> `实习经历`
+- `Education` -> `教育经历`
+- `Skills` -> `技术能力`
+- `Read case study` -> `查看详情`
+- `Related projects` -> `相关项目`
 
 ## Alternatives Rejected
 
@@ -122,9 +124,9 @@ Mitigation: Verification must fail if public source content still contains `PaiS
 
 Mitigation: Verification must check that `public/resume/shan-wenjie-resume.pdf` exists and that site source references `/resume/shan-wenjie-resume.pdf`.
 
-### Risk: Music makes the portfolio feel unprofessional
+### Risk: Audio slows mobile loading or distracts interviewers
 
-Mitigation: Keep audio opt-in, muted by default, visually secondary, and easy to pause. Do not show the control if no local audio asset exists.
+Mitigation: Do not include background music, audio elements, autoplay attributes, remote audio URLs, or third-party music widgets.
 
 ## Migration And Rollout
 
@@ -142,7 +144,8 @@ In scope:
 - Resume-aligned content updates.
 - Work project additions/renames.
 - Resume PDF copy and link.
-- Optional manual music control with a local audio asset.
+- Chinese public UI label updates.
+- Audio removal and audio regression checks.
 - Verification script updates.
 
 Out of scope:
@@ -152,7 +155,7 @@ Out of scope:
 - Blog/Gallery activation.
 - Changing framework or deployment target.
 - Changing GitHub username.
-- Autoplaying music or adding third-party audio services.
+- Adding background music or third-party audio services.
 
 Verification commands:
 

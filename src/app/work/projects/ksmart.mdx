@@ -1,39 +1,38 @@
 ---
 title: "Ksmart"
-summary: "企业级 RAG 智能知识库平台，覆盖文档解析、混合检索、权限控制和流式问答。"
+summary: "企业级 RAG 智能知识库平台，覆盖多格式文档解析、异步入库、混合检索、权限控制和 AI 流式问答。"
 publishedAt: "2026-05-06"
 image: "/images/projects/ksmart-cover.svg"
-tag: "Independent Project"
+tag: "独立项目"
 ---
 
-## Overview
+## 项目背景
 
-Ksmart 是基于 Spring Boot 3.4、Spring AI 和 Elasticsearch 8 的企业级 RAG 智能知识库平台，围绕文件上传、文档解析、向量化索引、混合检索、权限控制和流式问答构建完整链路。
+Ksmart 面向企业“文档多、检索难、权限复杂、问答体验差”的场景，基于 Spring Boot 构建智能知识库平台。项目目标不是做一个简单聊天页面，而是把文件上传、文档解析、索引构建、混合检索、权限隔离和流式问答串成完整后端链路。
 
-## My Role
+项目重点是把 RAG 系统从文件入库到答案生成的全过程串起来，并处理大文件、异步任务、权限隔离和流式交互这些后端工程问题。
 
-我负责后端核心流程设计与实现，包括文件上传、异步解析、检索索引、权限体系和流式问答链路。
+## 我的职责
 
-## Architecture
+我负责后端核心流程设计与实现，包括文件上传与断点续传、异步文档处理、文本切分、Embedding 与索引写入、BM25 + 向量检索 + Rerank 混合召回、RBAC 权限控制和 SSE 流式输出。
 
-- **文档处理** MinIO 存储原始文件和解析产物，Tika 负责多格式文档解析，text splitting 切分长文档为检索单元。
-- **索引构建** Embedding 模型将文本向量化后写入 Elasticsearch 8，同时建立 BM25 关键词索引。
-- **混合检索** Redis Bitmap 维护大文件断点续传状态，检索阶段融合 BM25 关键词检索、向量检索和 Rerank 重排序，提高问答召回质量。
-- **权限控制** Spring Security + JWT 实现身份认证，RBAC 控制知识库和文档级别的访问权限。
-- **流式问答** SSE（Server-Sent Events）实现大模型回答的流式输出，提升用户交互体验。
+## 系统拆解
 
-## Highlights
+- **文件入口** 支持多格式文档上传，使用 MinIO 存储原始文件和解析产物，避免大文件直接压垮业务服务。
+- **异步流水线** 通过 Kafka 解耦上传、解析、切分、Embedding 和索引写入，让耗时任务从同步请求链路中拆出去。
+- **断点续传** 针对弱网和大文件场景，用 Redis Bitmap 维护分片状态，减少重复上传成本。
+- **文档解析** 使用 Tika 解析多格式文档，并通过 text splitting 将长文本拆成适合检索的语义片段。
+- **混合检索** 基于 Elasticsearch 8 构建 BM25 关键词检索和向量检索，再通过 Rerank 提升最终召回质量。
+- **权限与问答** 使用 Spring Security、JWT、RBAC 做用户、知识库和文档级权限控制，通过 SSE 返回大模型流式回答。
 
-- 使用 MinIO + Kafka 拆分上传与解析，避免长任务阻塞主链路。
-- Tika 解析多格式文档，text splitting 切分为检索友好的语义单元。
-- 构建 BM25 + 向量检索 + Rerank 混合检索链路，提高问答召回质量。
-- Spring Security + JWT + RBAC 实现完整的身份认证和权限控制。
-- SSE 流式输出大模型回答，优化用户交互体验。
+## 关键实现
 
-## Tech Stack
+- 将上传链路和解析链路拆开，避免用户上传大文件时同步等待解析、切分和索引构建。
+- 为分片上传设计状态记录，服务端能判断哪些分片已完成、哪些需要重传，提高弱网环境下的可用性。
+- 混合召回时同时保留关键词匹配和语义匹配，避免纯向量检索在专业名词、编号、制度条款上召回不稳定。
+- 在问答前做权限过滤，保证用户只能检索和引用自己有权限访问的知识库内容。
+- 使用 SSE 做流式输出，让前端能边生成边展示，减少长回答带来的等待感。
 
-Java, Spring Boot 3.4, Spring AI, Elasticsearch 8, Kafka, MinIO, Redis, Tika, Spring Security, JWT, SSE
+## 技术栈
 
-## Outcome
-
-该项目沉淀了我对 RAG 工程化的理解：检索质量不只取决于模型，还取决于文档处理、索引设计、异步链路、权限控制和可观测性。
+Java、Spring Boot 3.4、Spring AI、Elasticsearch 8、Kafka、Redis、MinIO、Tika、Spring Security、JWT、SSE

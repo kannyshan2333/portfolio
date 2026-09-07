@@ -1,0 +1,29 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="675" fill="#0b0f14"/>
+  <rect x="72" y="72" width="1056" height="531" rx="28" fill="#111827" stroke="#2dd4bf" stroke-opacity="0.35"/>
+  <text x="104" y="138" fill="#e5e7eb" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700">HiThinking CLI</text>
+  <text x="104" y="180" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="18">Agent memory & context engineering</text>
+
+  <rect x="104" y="236" width="284" height="112" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="132" y="282" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">短期记忆</text>
+  <text x="132" y="318" fill="#94a3b8" font-family="monospace" font-size="15">conversation · tools</text>
+
+  <rect x="458" y="236" width="284" height="112" rx="16" fill="#0f172a" stroke="#2dd4bf" stroke-opacity="0.55"/>
+  <text x="486" y="282" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">检索注入</text>
+  <text x="486" y="318" fill="#94a3b8" font-family="monospace" font-size="15">query → relevant memory</text>
+
+  <rect x="812" y="236" width="284" height="112" rx="16" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.5"/>
+  <text x="840" y="282" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">长期记忆</text>
+  <text x="840" y="318" fill="#94a3b8" font-family="monospace" font-size="15">project · global scope</text>
+
+  <path d="M388 292H458" stroke="#64748b" stroke-width="3"/>
+  <path d="M742 292H812" stroke="#64748b" stroke-width="3"/>
+  <circle cx="423" cy="292" r="5" fill="#38bdf8"/>
+  <circle cx="777" cy="292" r="5" fill="#2dd4bf"/>
+
+  <rect x="180" y="424" width="840" height="86" rx="16" fill="#020617" stroke="#334155"/>
+  <text x="212" y="460" fill="#e2e8f0" font-family="monospace" font-size="17">/save 用户偏好中文回答</text>
+  <text x="212" y="490" fill="#5eead4" font-family="monospace" font-size="17">save_memory(scope=project) → ~/.paicli/memory/long_term_memory.json</text>
+
+  <text x="104" y="566" fill="#64748b" font-family="monospace" font-size="14">MemoryManager · ConversationMemory · LongTermMemory · TokenBudget · ContextCompressor</text>
+</svg>

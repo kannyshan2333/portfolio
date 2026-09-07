@@ -14,7 +14,7 @@ import {
 import type { NextFontWithVariable } from "next/dist/compiled/@next/font";
 import { home } from "./index";
 
-const baseURL: string = "https://shanwenjie.dev";
+const baseURL: string = "https://kanny.click";
 
 const routes: RoutesConfig = {
   "/": true,

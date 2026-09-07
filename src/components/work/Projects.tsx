@@ -7,7 +7,7 @@ interface ProjectsProps {
   exclude?: string[];
 }
 
-const projectOrder = ["gage", "financial-memory", "ksmart", "mydb"];
+const projectOrder = ["gage", "hithinking-cli", "ksmart", "mydb"];
 
 export function Projects({ range, exclude }: ProjectsProps) {
   let allProjects = getPosts(["src", "app", "work", "projects"]);
