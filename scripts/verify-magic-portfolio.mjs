@@ -353,6 +353,18 @@ const checks = [
     normalizedBackendSkillsText.includes("数据结构与算法"),
   ],
   [
+    "backend skills include complete engineering fundamentals",
+    [
+      "接口设计",
+      "任务调度",
+      "工程化落地",
+      "MVCC",
+      "缓存设计",
+      "消息异步解耦",
+      "全文检索与召回",
+    ].every((skill) => normalizedBackendSkillsText.includes(skill)),
+  ],
+  [
     "AI Agent skills match the latest resume",
     ["LangChain4j", "RAG", "Agent Loop", "Tool Calling", "MCP", "Cursor", "Claude Code", "OpenSpec"]
       .every((skill) => aiAgentSkillsText.includes(skill)),
